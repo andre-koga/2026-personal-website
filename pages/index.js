@@ -173,24 +173,20 @@ export default function Page() {
   // Allocate one canvas sample per design pixel. Preserve an active sketch on resize.
   useEffect(() => {
     if (mode !== "Draw" || ink || canUndo) return;
-    const canvas = pad.current,
-      consoleBox = canvas.closest(".console");
+    const canvas = pad.current;
+    const paper = canvas.parentElement;
     const fit = () => {
-      const unit = parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue("--px"),
-      );
-      const room = canvas.parentElement;
-      const width = matchMedia("(max-width:760px)").matches
-        ? consoleBox.querySelector(".compose").clientWidth - 4
-        : room.clientWidth;
-      canvas.width = Math.min(320, Math.floor(width / unit));
-      canvas.height = 144;
-      canvas.style.width = canvas.width * unit + "px";
-      canvas.style.height = canvas.height * unit + "px";
+      const unit = parseFloat(getComputedStyle(paper).getPropertyValue("--px"));
+      const width = Math.floor(paper.clientWidth / unit);
+      const height = Math.floor(paper.clientHeight / unit);
+      if (!width || !height || historyRef.current.length || last.current) return;
+      canvas.width = width;
+      canvas.height = height;
+      canvas.style.width = width * unit + "px";
     };
     fit();
     const observer = new ResizeObserver(fit);
-    observer.observe(consoleBox);
+    observer.observe(paper);
     return () => observer.disconnect();
   }, [mode, ink, canUndo]);
   const prev = messages.findLast((m) => !m.mine)?.id,

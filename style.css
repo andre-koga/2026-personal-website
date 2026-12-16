@@ -407,6 +407,12 @@ nav button {
   padding: 4px 6px;
 }
 .console {
+  --action-height: 36px;
+  --key-height: 30px;
+  --brush-height: 44px;
+  /* Two actions and four keyboard rows, including their internal gaps. */
+  --input-height: calc(2 * var(--action-height) + 4 * var(--key-height) + 32px);
+  --palette-height: var(--brush-height);
   background: #b6b6dc;
   border: 2px solid;
   padding: 10px;
@@ -462,7 +468,7 @@ textarea {
   width: 100px;
 }
 .actions button {
-  height: 36px;
+  height: var(--action-height);
 }
 .keys {
   display: grid;
@@ -472,7 +478,7 @@ textarea {
   justify-content: center;
 }
 .keys button {
-  height: 30px;
+  height: var(--key-height);
   flex: 0 1 9%;
   flex-basis: round(down, 9%, 4px);
   padding: 0;
@@ -485,6 +491,7 @@ textarea {
   min-width: 44px;
 }
 .drawing .compose {
+  height: calc(var(--input-height) - var(--palette-height));
   justify-content: center;
   gap: 12px;
 }
@@ -496,9 +503,15 @@ textarea {
   background-position: 0 0;
   background-size: var(--square) var(--square);
   flex: 0 1 644px;
-  overflow: auto;
 }
 .paper canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   display: block;
   touch-action: none;
   cursor: crosshair;
@@ -519,7 +532,7 @@ textarea {
   gap: 8px;
 }
 .brushes button {
-  height: 44px;
+  height: var(--brush-height);
   padding: 0;
 }
 .brushes button:disabled {
@@ -553,11 +566,9 @@ article img {
   .console {
     padding-block: 8px;
   }
-  .keys button {
-    height: 26px;
-  }
-  .actions button {
-    height: 30px;
+  .console {
+    --key-height: 26px;
+    --action-height: 30px;
   }
   nav {
     margin-block: 8px 10px;
@@ -623,7 +634,6 @@ article img {
   .keys button {
     flex: 1;
     max-width: 10%;
-    height: 30px;
   }
   .keys > div:last-child button:nth-child(3) {
     max-width: 40%;
@@ -634,29 +644,19 @@ article img {
   .actions {
     width: 76px;
   }
-  .drawing .compose {
-    display: block;
+  .console {
+    --key-height: 30px;
+    --brush-height: 36px;
+    --palette-height: calc(2 * var(--brush-height) + 8px);
   }
-  .drawing .actions {
-    display: flex;
-    width: 100%;
-    margin-top: 8px;
+  .drawing .compose {
+    gap: 8px;
   }
   .drawing .actions button {
-    flex: 1;
-    height: 32px;
-  }
-  .drawing .paper {
-    width: fit-content;
-    max-width: 100%;
-    margin: auto;
+    height: 40px;
   }
   .brushes {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .drawing {
-    height: auto;
-    grid-template-rows: auto auto 200px auto auto;
   }
 }
 @media (max-width: 414px) {
