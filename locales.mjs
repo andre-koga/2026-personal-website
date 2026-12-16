@@ -6,7 +6,7 @@ const text = {
   log: ["Conversation", "Conversa", "会話"],
   event: [
     "Koga joined the room · Automated replies",
-    "Koga entrou na sala · Respostas automáticas",
+    "Koga · Chat automático",
     "Kogaが入室しました · 自動返信",
   ],
   history: [
@@ -17,12 +17,12 @@ const text = {
   hello: ["Hey, I’m Koga.", "Oi, sou o Koga.", "Kogaです。"],
   bio: [
     "Georgia Tech CS grad and Harumi co-founder.",
-    "Me formei em Ciência da Computação na Georgia Tech e sou cofundador da Harumi.",
+    "Sou cofundador da Harumi e fiz Computação na Georgia Tech.",
     "ジョージア工科大学で計算機科学を専攻し、Harumiを共同創業しました。",
   ],
   ask: [
     "Ask me a question or send me a doodle.",
-    "Faça uma pergunta ou mande um desenho.",
+    "Pergunte ou desenhe aqui!",
     "質問やお絵描きを送ってね。",
   ],
   you: ["You", "Você", "あなた"],

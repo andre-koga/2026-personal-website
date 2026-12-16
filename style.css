@@ -858,3 +858,7 @@ header {
     color: #bdbfd9;
   }
 }
+
+@media (max-width: 440px) {
+  :lang(pt) nav button { font-size: 18px; }
+}
