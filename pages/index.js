@@ -1,122 +1,82 @@
 import Head from "next/head";
 import { useState, useRef, useEffect } from "react";
 const sprites = {
-  face: `       kkkk  kk
-     kkbbbbkkbk
-    kbbbbbbbbbbkk
-   kbggbbbbbbbbbk
-  kbgbbbbbbbbbbbbkk
-  kbbbbbbbbbbbbbbk
- kbbbbbkbbbkbbbbbbk
- kbbkbk bkpkbbkbbbk
- kbkppppppppkppkbk
-  kkkkkkkpkkkkkkbk
- kpkwwbwkkkwwbwkppk
- kpkwwbwkpkwwbwkppk
-  kskkkkpppkkkkssk
-   kprrpppppprrpk
-    kpppkkkppppk
-     kkppppppkk
-    kokkkkkkkook
-   kooyoooooyoook
-  koookoooookoook
-  koookyyyyykoook
-  kkkkkkkkkkkkkkk`,
-  home: `     kk
-    kook
-   kooook
-  kooyyook
- kooyyyyook
-kkkyyyyyykkk
-  kwwwwwwk
-  kwwkkwwk
-  kwwkbwwk
-  kwwkbwwk
-  kkkkkkkk`,
-  folder: ` kkkk
-kyyyyk
-kyyyykkkkkkk
-kyyyyyyyyyyk
-kkkkkkkkkkkkk
-kwwwwwwwwwwwk
-kyyyyyyyyyyyk
-kyyyyyyyyyyok
-kyyyyyyyyyyok
-kooooooooook
- kkkkkkkkkk`,
-  paper: ` kkkkkkk
- kwwwwwkk
- kwwwwwkwk
- kwwwwwkkkk
- kwgggwwwwk
- kwwwwwwwwk
- kwggggggwk
- kwwwwwwwwk
- kwggggwwwk
- kwwwwwwwwk
- kkkkkkkkkk`,
-  mail: `kkkkkkkkkkkkk
-kwrrrrrrrrrwk
-krwrrrrrrrwrk
-krrwrrrrrwrrk
-krrrwrrrwrrrk
-krrrkwrwkrrrk
-krrkrrwrrkrrk
-krkrrrrrrrkrk
-kkkkkkkkkkkkk`,
-  cat: ` k       k
- krk     krk
- krrkkkkkrrk
- kwwwwwwwwwk
-kwwwkwwwkwwwk
-kwwwkwwwkwwwk
-kwrrwwkwwrrwk
- kwwwwwwwwwk
-  kkkkkkkkk`,
-  pen: `        kk
-       krrk
-      kwrrk
-     kyk wk
-    kyyyk
-   kyyyk
-  kyyyk
- kyyyk
- kppk
-kbkk
-kk`,
-  erase: `      kkk
-     krrrk
-    krrrrrk
-   krrrrrrk
-  kkkrrrrk
- kwwwkrrk
-kwwwwwkk
- kwwwk
-  kkkkkkkkk`,
-  chat: ` kkkkkkkkkkk
-kwwwwwwwwwwwk
-kwwwwwwwwwwwk
-kwkkwkkwkkwwk
-kwwwwwwwwwwwk
-kwwwwwwwwwwwk
- kkkkwwkkkkk
-    kwk
-    kk`,
-  heart: ` kk   kk
-krrk krrk
-kwrrkrrrk
-krrrrrrrk
- krrrrrk
-  krrrk
-   krk
-    k`,
+  face: `        kkkk  kk
+      kkbbbbkkbk
+     kbbbbbbbbbbkk
+    kbggbbbbbbbbbbk
+   kbgbbbbbbbbbbbbkk
+   kbbbbbbbbbbbbbbbk
+  kbbbbbkbbbkbbbbbbbk
+  kbbkbkppkbpkbbkbbbk
+  kbkppppppppppppkbk
+  kbppkkkpppppkkkppbk
+  kkpkwwwkpppkwwwkpkk
+  kkkwwwwwkpkwwwwwkkk
+ kppkwwbwwkkkwwbwwkppk
+ kppkwwbwwkpkwwbwwkppk
+  kppkwwwkpppkwwwkppk
+   kppkkkpppppkkkppk
+    kpppppkkppppppk
+     kkpppppppppkk
+      kokkkkkkkkok
+     kooyoooooyoook
+    koookooooookoook
+    koookyyyyyykoook
+    kkkkkkkkkkkkkkkk`,
+  home: "....##..../...#..#.../..#....#../.#......#./#........#/.#......#./.#.####.#./.#.#..#.#./.#.#..#.#./.###..###."
+    .replaceAll("/", "\n")
+    .replaceAll(".", " "),
+  folder:
+    "........../.###....../#...#####./#........#/##########/#........#/#........#/#........#/.########./.........."
+      .replaceAll("/", "\n")
+      .replaceAll(".", " "),
+  paper:
+    ".######.../.#....##../.#....#.#./.#....###./.#......#./.#.####.#./.#......#./.#.###..#./.#......#./.########."
+      .replaceAll("/", "\n")
+      .replaceAll(".", " "),
+  mail: "........../##########/##......##/#.#....#.#/#..#..#..#/#...##...#/#........#/#........#/##########/.........."
+    .replaceAll("/", "\n")
+    .replaceAll(".", " "),
+  cat: "#........#/##......##/#.######.#/#........#/#..#..#..#/#........#/##..##..##/.#......#./..######../.........."
+    .replaceAll("/", "\n")
+    .replaceAll(".", " "),
+  heart:
+    "........../.###..###./#...##...#/#........#/#........#/.#......#./..#....#../...#..#.../....##..../.........."
+      .replaceAll("/", "\n")
+      .replaceAll(".", " "),
+  pen: ".......#../......#.#./.....#...#/....#.#.#./...#...#../..#...#.../.#...#..../.##.#...../#..#....../###......."
+    .replaceAll("/", "\n")
+    .replaceAll(".", " "),
+  erase:
+    "......#.../.....#.#../....#...#./...#.....#/..#.#...#./.#...#.#../#.....#.../.#...#..../..#.#...../...#######"
+      .replaceAll("/", "\n")
+      .replaceAll(".", " "),
+  chat: ".######.../#......#../#.......#./#.#.#.#.#./#.......#./#.......#./.##..###../..#.#...../..##....../.........."
+    .replaceAll("/", "\n")
+    .replaceAll(".", " "),
+  signal:
+    "........../........##/........##/.....##.##/.....##.##/..##.##.##/..##.##.##/..##.##.##/..##.##.##/.........."
+      .replaceAll("/", "\n")
+      .replaceAll(".", " "),
+  battery:
+    "........../........../#########./#.......#./#.#####.##/#.#####.##/#.......#./#########./........../.........."
+      .replaceAll("/", "\n")
+      .replaceAll(".", " "),
+  code: "........../.....#..../.....#..../..#..#.#../.#..#...#./#...#....#/.#..#...#./..##...#../...#....../.........."
+    .replaceAll("/", "\n")
+    .replaceAll(".", " "),
+  case: "...####.../...#..#.../##########/#........#/#........#/##########/#...##...#/#........#/#........#/##########"
+    .replaceAll("/", "\n")
+    .replaceAll(".", " "),
 };
-function Icon({ id, w = 28 }) {
+function Icon({ id }) {
   let rows = sprites[id].split("\n");
   return (
     <svg
       aria-hidden="true"
-      width={w}
+      width={id === "face" ? 92 : 20}
+      className={id === "face" ? "portrait" : "glyph"}
       viewBox={
         "0 0 " + Math.max(...rows.map((x) => x.length)) + " " + rows.length
       }
@@ -133,17 +93,19 @@ function Icon({ id, w = 28 }) {
                 width="1"
                 height="1"
                 fill={
-                  {
-                    k: "#263447",
-                    b: "#40485d",
-                    g: "#7699b3",
-                    p: "#ffdfba",
-                    s: "#e8a183",
-                    r: "#ff8589",
-                    y: "#ffda62",
-                    o: "#ff924f",
-                    w: "#fff",
-                  }[c]
+                  id !== "face"
+                    ? "currentColor"
+                    : {
+                        k: "#263447",
+                        b: "#40485d",
+                        g: "#7699b3",
+                        p: "#ffdfba",
+                        s: "#e8a183",
+                        r: "#ff8589",
+                        y: "#ffda62",
+                        o: "#ff924f",
+                        w: "#fff",
+                      }[c]
                 }
               />
             ),
@@ -275,7 +237,7 @@ export default function Page() {
     sprites[id].split("\n").forEach((r, y) =>
       [...r].forEach((c, x) => {
         if (c != " ") {
-          g.fillStyle = c == "r" ? "#ff8188" : c == "w" ? "white" : "#263447";
+          g.fillStyle = "#263447";
           g.fillRect(28 + (stamps.current % 6) * 104 + x * 6, 25 + y * 6, 6, 6);
         }
       }),
@@ -287,25 +249,30 @@ export default function Page() {
     <>
       <Head>
         <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DotGothic16&display=swap"
+          rel="preload"
+          href="/koga-ink.woff"
+          as="font"
+          type="font/woff"
+          crossOrigin="anonymous"
         />
-        <title>Andre Hiroshi Koga | KogaChat</title>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+        />
+        <title>Andre Koga | KogaChat</title>
         <meta
           name="description"
-          content="Andre Koga’s computer science portfolio, projects and résumé."
+          content="Andre Koga’s computer science portfolio, projects and resume."
         />
       </Head>
       <Skyline />
       <main>
         <header>
-          <Icon id="chat" w={34} /> KogaChat <small>コガチャット</small>
+          <Icon id="chat" /> KogaChat <small>コガチャット</small>
           <aside>
             {time}
-            <svg width="64" height="20" fill="currentColor" aria-hidden="true">
-              <path d="M0 15h4v4H0zm6-5h4v9H6zm6-5h4v14h-4zm6-5h4v19h-4zM32 2h29v5h3v6h-3v5H32z" />
-              <path fill="#55d7ba" d="M35 5h23v10H35z" />
-            </svg>
+            <Icon id="signal" />
+            <Icon id="battery" />
           </aside>
         </header>
         <div className="room">
@@ -320,17 +287,17 @@ export default function Page() {
           <article className="welcome">
             <strong>Andre</strong>
             <div className="avatar">
-              <Icon id="face" w={82} />
+              <Icon id="face" />
             </div>
             <div>
               <b>こんにちは！</b>
-              <h1>Hey, I’m Andre Hiroshi Koga.</h1>I’m a Georgia Tech CS grad
-              and co-founder of Harumi.
+              <h1>Hey, I’m Andre Koga.</h1>I’m a Georgia Tech CS grad and
+              co-founder of Harumi.
             </div>
           </article>
           <article>
             <strong>Andre</strong>What would you like to know? Ask me a question
-            or send me a doodle. <Icon id="cat" w={27} />
+            or send me a doodle. <Icon id="cat" />
           </article>
           {messages.map(({ body, image, mine, id }, i) => (
             <article className={mine ? "mine" : ""} key={i}>
@@ -339,7 +306,7 @@ export default function Page() {
               {image && <img alt="Your drawing" src={image} />}
               {id === "draw" && (
                 <div>
-                  <Icon id="cat" w={60} /> <Icon id="heart" />
+                  <Icon id="cat" /> <Icon id="heart" />
                 </div>
               )}
               {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
@@ -374,9 +341,12 @@ export default function Page() {
                     school: "home",
                     jp: "cat",
                     why: "heart",
+                    job: "case",
+                    skills: "code",
+                    mini: "code",
+                    leet: "code",
                   }[key] || "chat"
                 }
-                w={22}
               />
               {topics[key][0]}
             </button>
@@ -390,7 +360,7 @@ export default function Page() {
                 aria-pressed={mode === k}
                 onClick={() => change(k)}
               >
-                {k === "Draw" && <Icon id="pen" w={17} />}
+                {k === "Draw" && <Icon id="pen" />}
                 {k}
               </button>
             ))}
@@ -536,7 +506,7 @@ export default function Page() {
         </div>
       </main>
       <div className="print">
-        <h1>Andre Hiroshi Koga</h1>github.com/andre-koga
+        <h1>Andre Koga</h1>github.com/andre-koga
         <h2>Experience & education</h2>
         {topics.resume[1]}
         <h2>Selected projects</h2>

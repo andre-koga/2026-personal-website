@@ -26,7 +26,7 @@ export const topics = {
     { "AnyLeet source": github + "/leetcode-anywhere" },
   ],
   resume: [
-    "Can I see your résumé?",
+    "Can I see your resume?",
     "Here’s the short version. I’m CTO and co-founder at Harumi. I graduated with honors in computer science from Georgia Tech, where I also served on the Big Data Big Impact board.",
     ["job", "school", "skills"],
     { Coursework: course },
@@ -61,7 +61,7 @@ export const topics = {
   ],
   about: [
     "Tell me about yourself",
-    "Hi! I’m Andre Hiroshi Koga, or 古賀寛志. I studied computer science at Georgia Tech and co-founded Harumi. I like exploring how machines learn and how games are designed.",
+    "Hi! I’m Andre Koga, or 古賀寛志. I studied computer science at Georgia Tech and co-founded Harumi. I like exploring how machines learn and how games are designed.",
     ["why", "school", "job"],
   ],
   draw: [
@@ -99,7 +99,7 @@ export function match(input, prev) {
     if (/^(third|3|three|last)\b/.test(q)) return "leet";
   }
   for (let [id, re] of Object.entries({
-    resume: /resume|résumé|\bcv\b|pdf|履歴/,
+    resume: /resume|\bcv\b|pdf|履歴/,
     contact:
       /contact|reach|linkedin|e-?mail|hire|touch|github profile|connect|social|collab|message you/,
     mini: /minilang|mini.lang|detect|transformer|\b(ai|ml|svm)\b|machine learning|benchmarks?/,

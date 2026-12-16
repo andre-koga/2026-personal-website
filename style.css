@@ -5,8 +5,7 @@ body {
   margin: 0;
   color: #263447;
   font:
-    16px/1.5 "DM Sans",
-    "DM Sans",
+    16px/1.5 "IBM Plex Sans",
     sans-serif;
   background-color: #99cafa;
   background-image:
@@ -57,7 +56,7 @@ header {
   padding: 7px 16px;
   border-radius: 6px 6px 0 0;
   font:
-    bold 24px "DM Sans",
+    bold 24px "IBM Plex Sans",
     sans-serif;
   letter-spacing: -1px;
 }
@@ -69,7 +68,7 @@ aside,
 .room span {
   margin-left: auto;
   font:
-    bold 16px "DM Sans",
+    bold 16px "IBM Plex Sans",
     sans-serif;
   letter-spacing: 1px;
 }
@@ -83,7 +82,7 @@ main {
 }
 button {
   font:
-    bold 15px "DM Sans",
+    bold 15px "IBM Plex Sans",
     sans-serif;
   color: inherit;
   cursor: pointer;
@@ -139,7 +138,7 @@ section {
 }
 .event {
   font:
-    bold 13px/22px "DM Sans",
+    bold 13px/22px "IBM Plex Sans",
     sans-serif;
   text-align: center;
   color: #46606f;
@@ -172,7 +171,7 @@ strong {
   border-radius: 0;
   background: #ffb379;
   font:
-    bold 15px/22px "DM Sans",
+    bold 15px/22px "IBM Plex Sans",
     sans-serif;
   padding: 0 12px;
 }
@@ -214,7 +213,7 @@ article button {
 }
 h1 {
   font:
-    bold clamp(20px, 3vw, 30px)/1.2 "DM Sans",
+    bold clamp(20px, 3vw, 30px)/1.2 "IBM Plex Sans",
     sans-serif;
   letter-spacing: -0.05em;
   margin: 1px 0 5px;
@@ -254,7 +253,7 @@ nav svg {
   margin-left: auto;
   align-self: center;
   font:
-    bold 13px "DM Sans",
+    bold 13px "IBM Plex Sans",
     sans-serif;
 }
 .compose {
@@ -277,7 +276,7 @@ textarea,
   border: none;
   resize: none;
   font:
-    17px/26px "DM Sans",
+    17px/26px "IBM Plex Sans",
     sans-serif;
   padding: 6px 10px;
   color: #243746;
@@ -515,8 +514,8 @@ section {
 }
 article,
 textarea {
-  font-family: "Pictochat", "Nintendo DS BIOS", "DotGothic16", sans-serif;
-  font-size: 18px;
+  font-family: "Koga Ink", "IBM Plex Sans", sans-serif;
+  font-size: 22px;
   line-height: 26px;
   letter-spacing: 0;
 }
@@ -550,7 +549,7 @@ strong {
 }
 h1 {
   letter-spacing: -0.035em;
-  font-weight: 800;
+  font-weight: 700;
   text-shadow: none;
 }
 button {
@@ -616,7 +615,7 @@ nav button {
     border-width: 3px;
   }
   article {
-    font-size: 16px;
+    font-size: 22px;
     padding: 20px 8px 8px;
   }
   section {
@@ -638,4 +637,64 @@ nav button {
     min-height: 70px;
   }
 }
-@font-face{font-family:Pictochat;src:local("Pictochat"),local("Nintendo DS BIOS");font-display:swap}
+
+@font-face {
+  font-family: "Koga Ink";
+  src: url(/koga-ink.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+body,
+button,
+header,
+aside,
+h1,
+small,
+strong,
+.event,
+.modes span,
+article a,
+article b,
+article em,
+.paper small {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+article a {
+  font-size: 16px;
+  font-weight: 600;
+}
+article,
+textarea {
+  font-synthesis: none;
+  line-height: 26px;
+}
+.glyph,
+nav .glyph {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: middle;
+}
+aside {
+  gap: 7px;
+}
+.avatar .portrait {
+  width: 92px;
+  height: 92px;
+}
+@media (max-width: 620px) {
+  .avatar .portrait {
+    width: 46px;
+    height: 46px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .welcome {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+  }
+  .modes button {
+    padding-inline: 4px;
+  }
+}
