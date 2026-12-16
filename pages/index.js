@@ -286,14 +286,10 @@ export default function Page() {
       <Head>
         <link
           rel="preload"
-          href="/koga-ink.woff"
+          href="/koga-mono.woff"
           as="font"
           type="font/woff"
           crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
         />
         <title>Koga | KogaChat</title>
         <meta
