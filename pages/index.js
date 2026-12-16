@@ -229,16 +229,64 @@ function Skyline() {
     </svg>
   );
 }
-const gh = "https://github.com/andre-koga";
-const labels = ["Profile", "Projects", "Résumé", "Contact"];
+import { topics, match } from "../replies.mjs";
+const initial = ["projects", "resume", "contact"];
 export default function Page() {
-  const [tab, T] = useState(0),
-    [time, C] = useState(""),
+  const [messages, set] = useState([]),
+    [draft, edit] = useState(""),
+    [typing, busy] = useState(false),
+    [mode, change] = useState("ABC"),
     [tool, P] = useState("pen"),
-    [sent, S] = useState(""),
     [ink, I] = useState(false),
-    pad = useRef(),
-    last = useRef();
+    [time, C] = useState(""),
+    [color, tint] = useState("#263447");
+  const pad = useRef(),
+    last = useRef(),
+    log = useRef(),
+    timer = useRef(),
+    input = useRef(),
+    stamps = useRef(0);
+  const prev = messages.at(-1)?.id,
+    choices = topics[prev]?.[2] || initial;
+  useEffect(() => {
+    let el = log.current;
+    el.scrollTop = el.scrollHeight;
+  }, [messages, typing]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  function send(key) {
+    if (typing) return;
+    const body = key ? topics[key][0] : draft.trim(),
+      image = !key && ink ? pad.current.toDataURL() : null;
+    if (!body && !image) return;
+    const id = key || (body ? match(body, prev) : "draw");
+    set((m) => [...m, { body, image, mine: true }]);
+    busy(true);
+    if (!key) {
+      edit("");
+      clear();
+    }
+    timer.current = setTimeout(() => {
+      set((m) => [
+        ...m,
+        {
+          id,
+          body:
+            id === prev
+              ? "Here’s that info again. " + topics[id][1]
+              : topics[id][1],
+        },
+      ]);
+      busy(false);
+    }, 520);
+  }
+  function reset() {
+    clearTimeout(timer.current);
+    set([]);
+    busy(false);
+    clear();
+    edit("");
+    change("ABC");
+  }
   useEffect(() => {
     const tick = () => C(new Date().toTimeString().slice(0, 5));
     tick();
@@ -247,6 +295,7 @@ export default function Page() {
   }, []);
   function clear() {
     pad.current.width = 660;
+    stamps.current = 0;
     I(false);
   }
   function draw(e, start) {
@@ -259,7 +308,7 @@ export default function Page() {
     else if (!c.hasPointerCapture(e.pointerId)) return;
     g.globalCompositeOperation =
       tool == "erase" ? "destination-out" : "source-over";
-    g.strokeStyle = "#263447";
+    g.strokeStyle = color;
     g.lineWidth = tool == "erase" ? 22 : 3;
     g.lineCap = "round";
     g.beginPath();
@@ -276,10 +325,11 @@ export default function Page() {
       [...r].forEach((c, x) => {
         if (c != " ") {
           g.fillStyle = c == "r" ? "#ff8188" : c == "w" ? "white" : "#263447";
-          g.fillRect(ink ? 470 + x * 6 : 72 + x * 6, 25 + y * 6, 6, 6);
+          g.fillRect(28 + (stamps.current % 6) * 104 + x * 6, 25 + y * 6, 6, 6);
         }
       }),
     );
+    stamps.current++;
     I(true);
   }
   return (
@@ -303,146 +353,218 @@ export default function Page() {
             </svg>
           </aside>
         </header>
-        <section>
-          <div className="room">
-            <b>Room A</b> {labels[tab]}{" "}
-            <span>{["プロフィール", "作品", "履歴書", "連絡先"][tab]}</span>
-          </div>
-          <article key={tab}>
+        <div className="room">
+          <b>Room A</b> Portfolio chat <button onClick={reset}>Restart</button>
+        </div>
+        <section ref={log} role="log" aria-label="Conversation" tabIndex={0}>
+          <div className="event">Andre joined the room · Automated replies</div>
+          <article className="welcome">
             <strong>Andre</strong>
-            {
-              [
-                <div className="intro">
-                  <div className="portrait">
-                    <Icon id="face" w={114} />
-                  </div>
-                  <div>
-                    <b className="jp">こんにちは！ 古賀寛志です</b>
-                    <h1>Andre Hiroshi Koga</h1>
-                    <p>Georgia Tech CS grad • CTO & co-founder at Harumi</p>
-                  </div>
-                </div>,
-                <div>
-                  {[
-                    [
-                      "MiniLang",
-                      "minilang",
-                      "Comparing four ML models for language detection.",
-                    ],
-                    [
-                      "Doushikei",
-                      "japanese-verb-conjugator",
-                      "Practice Japanese conjugation with romaji input.",
-                    ],
-                    [
-                      "AnyLeet",
-                      "leetcode-anywhere",
-                      "Solve coding problems and run tests offline.",
-                    ],
-                  ].map(([n, u, d]) => (
-                    <p key={u}>
-                      <a href={gh + "/" + u}>{n}</a> {d}
-                    </p>
-                  ))}
-                </div>,
-                <div>
-                  <h2>Andre Hiroshi Koga</h2>
-                  <p>CTO & co-founder · Harumi</p>
-                  <p>BS in Computer Science with honors · Georgia Tech</p>
-                  <p>Former board member · Big Data Big Impact</p>
-                  <a href={gh + "/blob/main/coursework.md"}>Coursework</a>{" "}
-                  <button onClick={() => window.print()}>
-                    Print / Save PDF
-                  </button>
-                </div>,
-                <div>
-                  <h2>Let’s talk!</h2>
-                  <p>Interested in AI, game design or learning Japanese?</p>
-                  <p>
-                    Find me on <a href={gh}>GitHub</a> or message me on{" "}
-                    <a href="https://www.linkedin.com/in/andrehkoga/">
-                      LinkedIn
-                    </a>
-                    .
-                  </p>
-                </div>,
-              ][tab]
-            }
+            <div className="avatar">
+              <Icon id="face" w={82} />
+            </div>
+            <div>
+              <b>こんにちは！</b>
+              <h1>Hey, I’m Andre Hiroshi Koga.</h1>I’m a Georgia Tech CS grad
+              and co-founder of Harumi.
+            </div>
           </article>
-          <div className="note">
-            <Icon id="cat" w={42} />
-            {sent ? (
-              <>
-                <img src={sent} alt="Your local sketch" />
-                <button onClick={() => S("")}>Clear</button>
-              </>
-            ) : tab === 0 ? (
-              <span>
-                I’m exploring new approaches to AI and video game design.
-                <br />
-                Check out my projects or draw something below!
-              </span>
-            ) : (
-              <span>
-                {
-                  [
-                    "",
-                    "Select a project to see its code on GitHub.",
-                    "My projects span machine learning, web apps and developer tools.",
-                    "Sketches stay on this device.",
-                  ][tab]
-                }
-              </span>
-            )}
-          </div>
+          <article>
+            <strong>Andre</strong>What would you like to know? Ask me a question
+            or send me a doodle. <Icon id="cat" w={27} />
+          </article>
+          {messages.map(({ body, image, mine, id }, i) => (
+            <article className={mine ? "mine" : ""} key={i}>
+              <strong>{mine ? "You" : "Andre"}</strong>
+              {body}
+              {image && <img alt="Your drawing" src={image} />}
+              {id === "draw" && (
+                <div>
+                  <Icon id="cat" w={60} /> <Icon id="heart" />
+                </div>
+              )}
+              {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={url}
+                  href={url}
+                >
+                  {label}
+                </a>
+              ))}
+              {id === "resume" && (
+                <button onClick={() => window.print()}>Print / Save PDF</button>
+              )}
+            </article>
+          ))}
+          {typing && <div className="event">Andre is typing...</div>}
         </section>
-        <nav>
-          {labels.map((s, i) => (
-            <button key={s} aria-pressed={i === tab} onClick={() => T(i)}>
-              <Icon id={["home", "folder", "paper", "mail"][i]} />
-              {s}
+        <nav aria-label="Suggested messages">
+          {choices.map((key, i) => (
+            <button key={key} disabled={typing} onClick={() => send(key)}>
+              <Icon
+                id={
+                  {
+                    projects: "folder",
+                    resume: "paper",
+                    contact: "mail",
+                    school: "home",
+                    jp: "cat",
+                    why: "heart",
+                  }[key] || "chat"
+                }
+                w={22}
+              />
+              {topics[key][0]}
             </button>
           ))}
         </nav>
-        <footer>
-          <div className="tools">
-            {["pen", "erase", "cat", "heart"].map((id, i) => (
+        <div className="console">
+          <div className="modes">
+            {["ABC", "123", "Draw"].map((k) => (
               <button
-                key={id}
-                aria-label={i < 2 ? id : "Stamp " + id}
-                aria-pressed={tool === id}
-                onClick={() => (i < 2 ? P(id) : stamp(id))}
+                key={k}
+                aria-pressed={mode === k}
+                onClick={() => change(k)}
               >
-                <Icon id={id} w={24} />
+                {k === "Draw" && <Icon id="pen" w={17} />}
+                {k}
               </button>
             ))}
+            <span>Local chat only</span>
           </div>
-          <div className="pad">
-            {!ink && <em>Draw here...</em>}
-            <canvas
-              ref={pad}
-              width="660"
-              height="110"
-              aria-label="Local sketchpad"
-              onPointerDown={(e) => draw(e, true)}
-              onPointerMove={(e) => draw(e, false)}
-            />
+          <div className="compose">
+            <div className="paper">
+              <textarea
+                ref={input}
+                hidden={mode === "Draw"}
+                aria-label="Message Andre"
+                maxLength={280}
+                value={draft}
+                placeholder="Ask me anything…"
+                onChange={(e) => edit(e.target.value)}
+                onKeyDown={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing
+                  ) {
+                    e.preventDefault();
+                    send();
+                  }
+                }}
+              />
+              <canvas
+                ref={pad}
+                width="660"
+                height="110"
+                hidden={mode !== "Draw"}
+                aria-label="Draw here"
+                onPointerDown={(e) => draw(e, true)}
+                onPointerMove={(e) => draw(e, false)}
+              />
+              {mode === "Draw" && !ink && <em>Draw here…</em>}
+              {ink && mode !== "Draw" && <small>Drawing attached</small>}
+              {draft && mode === "Draw" && <small>Text attached</small>}
+            </div>
+            <div className="actions">
+              <button
+                disabled={typing || (!draft.trim() && !ink)}
+                onClick={() => send()}
+              >
+                Send
+              </button>
+              <button
+                onClick={() => {
+                  edit("");
+                  clear();
+                }}
+              >
+                Clear
+              </button>
+            </div>
           </div>
-          <div className="actions">
-            <button
-              title="Post sketch locally"
-              onClick={() => {
-                if (!ink) stamp("heart");
-                S(pad.current.toDataURL());
-                clear();
-              }}
-            >
-              Send
-            </button>
-            <button onClick={clear}>Clear</button>
-          </div>
-        </footer>
+          {mode === "Draw" ? (
+            <div className="brushes">
+              {["pen", "erase", "cat", "heart"].map((id, i) => (
+                <button
+                  key={id}
+                  title={id}
+                  aria-label={id}
+                  aria-pressed={tool === id}
+                  onClick={() => (i < 2 ? P(id) : stamp(id))}
+                >
+                  <Icon id={id} />
+                </button>
+              ))}
+              {["#263447", "#e04c62", "#2665cc", "#078570", "#ed882e"].map(
+                (c) => (
+                  <button
+                    key={c}
+                    aria-label={"Ink " + c}
+                    aria-pressed={color === c && tool === "pen"}
+                    onClick={() => {
+                      tint(c);
+                      P("pen");
+                    }}
+                  >
+                    <i style={{ background: c }} />
+                  </button>
+                ),
+              )}
+            </div>
+          ) : (
+            <div className="keys">
+              {(mode === "ABC"
+                ? ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+                : ["1234567890", "@#$%&*+-=", "()[]/:;"]
+              ).map((row) => (
+                <div key={row}>
+                  {[...row].map((k) => (
+                    <button
+                      key={k}
+                      onClick={() => edit((d) => (d + k).slice(0, 280))}
+                    >
+                      {k}
+                    </button>
+                  ))}
+                </div>
+              ))}
+              <div>
+                {[",", ".", "space", "?", "!", "Del"].map((k) => (
+                  <button
+                    key={k}
+                    onClick={() =>
+                      edit((d) =>
+                        k === "Del"
+                          ? Array.from(d).slice(0, -1).join("")
+                          : (d + (k === "space" ? " " : k)).slice(0, 280),
+                      )
+                    }
+                  >
+                    {k}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </main>
+      <div className="print">
+        <h1>Andre Hiroshi Koga</h1>github.com/andre-koga
+        <h2>Experience & education</h2>
+        {topics.resume[1]}
+        <h2>Selected projects</h2>
+        {["mini", "jp", "leet"].map((k) => (
+          <div key={k}>
+            <h3>{topics[k][0]}</h3>
+            {topics[k][1]}
+            <br />
+            {Object.values(topics[k][3])[0]}
+          </div>
+        ))}
+      </div>
     </>
   );
 }

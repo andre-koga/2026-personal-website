@@ -68,300 +68,369 @@ aside,
   font: bold 16px monospace;
   letter-spacing: 1px;
 }
-section {
-  border: 3px solid;
-  background: repeating-linear-gradient(#edf2f4 0 3px, #e4ebee 3px 5px);
-  padding: 0 16px 16px;
+#__next {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 18px 9px 26px;
 }
-.room {
-  margin: 0 -16px 20px;
-  padding: 5px 14px;
-  background: #9ce8d7;
-  border-bottom: 2px solid;
-  font-weight: bold;
-}
-.room b,
-strong {
-  color: white;
-  background: #27665f;
-  padding: 1px 12px;
-  border-radius: 5px;
-}
-.room span {
-  font-size: 14px;
-}
-article,
-.note,
-.pad {
-  background: repeating-linear-gradient(white 0 26px, #dbe8ef 26px 27px);
-  border: 2px solid #536475;
-  border-radius: 10px;
-  position: relative;
-  box-shadow: 0 3px #b3c2ce;
-}
-article {
-  padding: 25px 24px 19px;
-  min-height: 195px;
-}
-strong {
-  position: absolute;
-  top: -12px;
-  left: 15px;
-  background: #ffad74;
-  color: #263447;
-  border: 2px solid;
-}
-.intro {
-  gap: 28px;
-  padding-top: 6px;
-}
-.portrait {
-  background: #ffedba;
-  border: 2px solid;
-  border-radius: 8px;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  width: 136px;
-  height: 136px;
-  flex: none;
-}
-.jp,
-a {
-  color: #13695e;
-}
-h1 {
-  font:
-    bold clamp(26px, 4.1vw, 49px)/1.14 "Courier New",
-    monospace;
-  letter-spacing: -0.055em;
-  margin: 6px 0;
-  text-shadow: 2px 2px #aadfd6;
-  -webkit-text-stroke: 1px;
-}
-h2,
-p {
-  margin: 3px 0;
-}
-p,
-.note {
-  line-height: 27px;
-}
-a {
-  font-weight: bold;
-}
-.note {
-  margin: 14px 0 0 35px;
-  padding: 10px 16px;
-  gap: 18px;
-}
-.note svg {
-  flex: none;
-}
-.note img {
-  width: 65%;
-}
-nav {
-  margin: 14px 0;
-  gap: 8px;
+main {
+  width: min(810px, 100%);
+  padding: 10px;
 }
 button {
-  font: bold 16px monospace;
+  font: bold 15px monospace;
   color: inherit;
-  background: #f5f8fa;
-  border: 2px solid #354759;
-  border-radius: 6px;
-  box-shadow:
-    inset 0 -4px #0002,
-    inset 0 3px #fffb,
-    0 2px #456;
   cursor: pointer;
+  background: #f8fcff;
+  border: 2px solid #47596b;
+  border-radius: 6px;
   justify-content: center;
-  padding: 8px;
-}
-nav button {
-  flex: 1;
-  height: 57px;
-  font-size: 18px;
+  box-shadow:
+    inset 0 -3px #0002,
+    0 1px #456;
+  padding: 6px;
+  gap: 6px;
 }
 button[aria-pressed="true"],
 .actions button:first-child {
   background: #81e4ce;
 }
-button:hover {
-  background: #ffe6a6;
+button:hover:enabled {
+  background: #ffdd87;
 }
-button:active {
+button:active:enabled {
   transform: translateY(2px);
 }
-article button {
-  display: inline-flex;
-  font-size: 14px;
-  padding: 5px;
+button:disabled {
+  cursor: default;
+  color: #455565;
 }
-footer {
-  padding: 10px;
-  background: #aebec9;
-  border: 2px solid #576978;
-  border-radius: 8px;
+.room {
+  background: #99ead6;
+  font-weight: bold;
+  padding: 4px 10px;
+  border: 2px solid;
 }
-.tools {
-  display: grid;
-  grid-template-columns: repeat(2, 44px);
-  gap: 5px;
-}
-.tools button {
-  height: 44px;
-}
-.pad {
-  flex: 1;
-  min-width: 0;
-  height: 94px;
-  overflow: hidden;
+.room b {
+  background: #24655f;
+  color: white;
+  padding: 1px 10px;
   border-radius: 5px;
 }
+.room button {
+  margin-left: auto;
+  padding: 3px 10px;
+  font-size: 14px;
+}
+section {
+  height: clamp(275px, calc(100dvh - 510px), 460px);
+  overflow-y: auto;
+  background: repeating-linear-gradient(#edf2f4 0 3px, #e4ebee 3px 5px);
+  border: 2px solid;
+  border-top: none;
+  padding: 6px 16px 15px;
+  scrollbar-color: #657c90 #cedae3;
+}
+.event {
+  font: bold 13px/22px monospace;
+  text-align: center;
+  color: #46606f;
+}
+article,
+.paper {
+  background: repeating-linear-gradient(white 0 25px, #dbe8ef 25px 26px);
+  position: relative;
+  border: 2px solid #536475;
+  border-radius: 9px;
+  box-shadow: 0 3px #b3c2ce;
+  line-height: 26px;
+}
+article {
+  width: fit-content;
+  max-width: 92%;
+  padding: 18px 14px 9px;
+  margin: 21px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+article svg {
+  vertical-align: middle;
+}
+strong {
+  position: absolute;
+  top: -13px;
+  left: 12px;
+  border: 2px solid;
+  border-radius: 5px;
+  background: #ffb379;
+  font: bold 15px/22px monospace;
+  padding: 0 12px;
+}
+.mine {
+  margin-left: auto;
+  border-color: #237566;
+}
+.mine strong {
+  left: auto;
+  right: 12px;
+  background: #89ebd4;
+}
+article img {
+  display: block;
+  width: min(530px, 100%);
+}
+article a,
+article button {
+  display: inline-block;
+  margin: 5px 10px 0 0;
+  font-weight: bold;
+  color: #126357;
+}
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.avatar {
+  background: #ffedba;
+  border: 2px solid;
+  border-radius: 7px;
+  display: flex;
+  padding: 6px 7px 0;
+}
+.welcome b {
+  color: #217163;
+  font-size: 14px;
+}
+h1 {
+  font: bold clamp(20px, 3vw, 30px)/1.2 monospace;
+  letter-spacing: -0.05em;
+  margin: 1px 0 5px;
+  text-shadow: 2px 2px #94e7d1;
+}
+nav {
+  margin: 10px 0;
+  gap: 6px;
+  align-items: stretch;
+}
+nav button {
+  flex: 1;
+  font-size: 14px;
+  background: #fff9df;
+  min-height: 44px;
+}
+nav svg {
+  flex: none;
+}
+.console {
+  background: #adbfcd;
+  border: 2px solid #55687b;
+  border-radius: 8px;
+  padding: 8px;
+}
+.modes,
+.compose,
+.keys > div,
+.brushes {
+  display: flex;
+  gap: 5px;
+}
+.modes button {
+  padding: 4px 15px;
+}
+.modes span {
+  margin-left: auto;
+  align-self: center;
+  font: bold 13px monospace;
+}
+.compose {
+  margin: 7px 0 9px;
+  gap: 8px;
+}
+.paper {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+textarea,
 canvas {
   width: 100%;
   height: 100%;
-  touch-action: none;
-  cursor: crosshair;
-  position: relative;
-}
-em {
   position: absolute;
-  top: 12px;
-  left: 14px;
-  color: #61717e;
+  inset: 0;
+  touch-action: none;
+  background: transparent;
+  border: none;
+  resize: none;
+  font: 17px/26px monospace;
+  padding: 6px 10px;
+  color: #243746;
+}
+textarea:focus {
+  outline: 2px solid teal;
+  outline-offset: -3px;
+}
+canvas {
+  cursor: crosshair;
+  padding: 0;
+}
+em,
+.paper small {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  color: #576578;
   pointer-events: none;
+}
+.paper small {
+  top: auto;
+  left: auto;
+  bottom: 0;
+  right: 0;
+  background: #d9f9f0;
+  padding: 3px;
 }
 .actions {
   display: grid;
-  gap: 6px;
+  gap: 5px;
   width: 90px;
 }
 .actions button {
-  height: 44px;
+  height: 39px;
 }
-@media (max-width: 730px) {
+.keys {
+  display: grid;
+  gap: 4px;
+}
+.keys > div,
+.brushes {
+  justify-content: center;
+}
+.keys button {
+  flex: 1;
+  max-width: 9%;
+  height: 32px;
+  font-size: 17px;
+  min-width: 0;
+}
+.keys button:nth-child(3):nth-last-child(4) {
+  max-width: 40%;
+}
+.keys > div:last-child button:last-child {
+  max-width: 15%;
+  background: #ffceae;
+}
+.brushes {
+  height: 140px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.brushes button {
+  width: 58px;
+  height: 48px;
+}
+i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.print {
+  display: none;
+}
+@media (max-width: 620px) {
   #__next {
-    padding: 14px 6px;
+    padding: 5px 3px 14px;
   }
   main {
-    padding: 6px;
-    border-width: 3px;
+    border-width: 2px;
+    padding: 5px;
   }
   header {
-    font-size: 20px;
-    padding: 7px;
-    gap: 6px;
+    font-size: 19px;
+    gap: 5px;
+    padding: 5px 9px;
   }
-  small {
+  header small {
     display: none;
   }
-  section {
-    padding: 0 7px 9px;
-  }
   .room {
-    margin: 0 -7px 19px;
+    font-size: 14px;
+    gap: 5px;
   }
-  .intro {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
-  .portrait {
-    width: 95px;
-    height: 95px;
-  }
-  .portrait svg {
-    width: 78px;
+  section {
+    height: clamp(285px, calc(100dvh - 444px), 460px);
+    padding: 4px 6px 12px;
   }
   article {
-    padding: 15px 8px 10px;
+    padding: 15px 8px 6px;
+    line-height: 22px;
+    max-width: 97%;
+    background-size: 100% 22px;
   }
-  .note {
-    margin-left: 0;
-    padding: 7px;
-    gap: 8px;
+  .avatar svg {
+    width: 49px;
   }
-  .note svg {
-    width: 30px;
+  .avatar {
+    padding: 4px 2px 0;
   }
-  p,
-  .note {
-    line-height: 1.35;
+  .welcome {
+    gap: 7px;
   }
   nav {
+    margin: 7px 0;
     gap: 4px;
-    margin: 9px 0;
   }
   nav button {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 15px;
     flex-direction: column;
-    gap: 3px;
-    padding: 2px;
-    height: 66px;
+    gap: 2px;
+    padding: 4px 1px;
   }
-  footer {
+  nav svg {
+    width: 18px;
+    height: 18px;
+  }
+  .console {
     padding: 5px;
-    gap: 6px;
-    flex-wrap: wrap;
   }
-  .tools {
-    display: flex;
-    order: 2;
-    gap: 4px;
+  .modes button {
+    padding: 4px 8px;
   }
-  .tools button {
-    width: 37px;
-    padding: 4px;
+  .modes span {
+    font-size: 12px;
   }
   .actions {
-    display: flex;
-    order: 3;
-    width: auto;
-    margin-left: auto;
+    width: 60px;
   }
   .actions button {
-    padding: 4px;
-    font-size: 14px;
+    height: 34px;
   }
-  .pad {
-    flex: 0 0 100%;
-    height: 77px;
+  .keys > div {
+    gap: 3px;
+  }
+  .keys button {
+    height: 30px;
+    padding: 0;
+    border-width: 1px;
+  }
+  .brushes {
+    height: 132px;
+  }
+  .brushes button {
+    width: 17%;
   }
 }
 @media print {
-  body,
-  section,
-  article,
-  main {
-    background: white;
-    border: none;
-    box-shadow: none;
-  }
-  .sky,
-  header,
-  nav,
-  footer,
-  .room,
-  strong,
-  button,
-  article button {
+  main,
+  .sky {
     display: none;
   }
+  .print,
   #__next {
     display: block;
   }
-}
-#__next {
-  grid-template-columns: minmax(0, 1fr);
-}
-.portrait {
-  align-items: flex-end;
-}
-@media (max-width: 730px) {
-  .note img {
-    width: 52%;
+  body {
+    background: white;
+    font-size: 14px;
   }
 }
