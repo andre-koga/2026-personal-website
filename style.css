@@ -461,6 +461,7 @@ textarea {
   background: #d9f9f0;
 }
 .actions {
+  flex-shrink: 0;
   display: grid;
   gap: 8px;
   width: 100px;
