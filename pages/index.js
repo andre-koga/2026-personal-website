@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { flushSync } from "react-dom";
 import { useState, useRef, useEffect } from "react";
 const sprites = {
   face: `        kkkk  kk
@@ -160,6 +161,27 @@ export default function Page() {
     timer = useRef(),
     input = useRef(),
     historyRef = useRef([]);
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia(
+      "(max-width: 760px), (any-pointer: coarse)",
+    );
+    const update = () => {
+      setMobile(media.matches);
+      if (!media.matches) change((m) => (m === "System" ? "ABC" : m));
+    };
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  function selectMode(next) {
+    input.current?.blur();
+    if (next === "System") {
+      // iOS requires focus during the tap, after readOnly has been removed.
+      flushSync(() => change(next));
+      input.current.focus();
+    } else change(next);
+  }
   const [canUndo, setUndo] = useState(false);
   const [failed, warn] = useState(false);
   const [intro, setIntro] = useState(0);
@@ -249,6 +271,7 @@ export default function Page() {
     busy(false);
   }
   function reset() {
+    input.current?.blur();
     timer.current?.abort();
     setIntro(0);
     restart((n) => n + 1);
@@ -506,7 +529,7 @@ export default function Page() {
                 key={k}
                 aria-label={k === "Draw" ? t.draw : k}
                 aria-pressed={mode === k}
-                onClick={() => change(k)}
+                onClick={() => selectMode(k)}
               >
                 {k === "Draw" ? (
                   <>
@@ -518,11 +541,23 @@ export default function Page() {
                 )}
               </button>
             ))}
+            {mobile && (
+              <button
+                className="system-key"
+                aria-pressed={mode === "System"}
+                onClick={() => selectMode("System")}
+              >
+                {t.system}
+              </button>
+            )}
           </div>
           <div className="compose">
             <div className="paper">
               <textarea
                 ref={input}
+                readOnly={mobile && mode !== "System"}
+                inputMode={mobile && mode !== "System" ? "none" : "text"}
+                enterKeyHint="send"
                 hidden={mode === "Draw"}
                 aria-label={t.message}
                 maxLength={280}
@@ -608,7 +643,7 @@ export default function Page() {
                 ),
               )}
             </div>
-          ) : (
+          ) : mode === "System" ? null : (
             <div className="keys">
               {(mode === "ABC"
                 ? ["qwertyuiop", "asdfghjkl", "zxcvbnm"]

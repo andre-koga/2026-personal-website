@@ -422,6 +422,14 @@ nav button {
   height: 32px;
   min-width: 64px;
 }
+.modes .system-key {
+  margin-left: auto;
+}
+@media (max-width: 365px) {
+  .modes .system-key {
+    font-size: 18px;
+  }
+}
 .compose {
   align-items: stretch;
   margin: 10px 0 12px;

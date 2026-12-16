@@ -30,6 +30,7 @@ const text = {
   ],
   typing: ["Koga is typing…", "Koga está digitando…", "Kogaが入力中…"],
   suggest: ["Suggested messages", "Sugestões", "質問の候補"],
+  system: ["System", "Sistema", "端末入力"],
   draw: ["Draw", "Desenhar", "お絵描き"],
   message: ["Message Koga", "Mensagem para Koga", "Kogaにメッセージ"],
   askHere: ["Ask me anything…", "Pergunte à vontade…", "質問をどうぞ…"],
@@ -122,6 +123,7 @@ const translations = {
       "Fale sobre você",
       "Oi! Sou o Koga, ou 古賀寛志. Estudei Ciência da Computação na Georgia Tech e cofundei a Harumi. Gosto de entender como as máquinas aprendem e como os jogos são criados.",
     ],
+    system: ["System", "Sistema", "端末入力"],
     draw: [
       "",
       "",
@@ -196,6 +198,7 @@ const translations = {
       "自己紹介して",
       "古賀寛志です。Kogaと呼んでください。ジョージア工科大学で計算機科学を学び、Harumiを共同創業しました。機械学習やゲームデザインに興味があります。",
     ],
+    system: ["System", "Sistema", "端末入力"],
     draw: [
       "",
       "",
