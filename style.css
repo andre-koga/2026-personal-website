@@ -18,6 +18,7 @@
   color: var(--edge);
   font:
     calc(11 * var(--px))/var(--line) "Koga JP",
+    "Misaki Gothic",
     "Koga Mono",
     monospace;
   font-synthesis: none;
@@ -156,7 +157,6 @@ header small {
   color: #99ead6;
 }
 aside,
-.room button,
 .modes span,
 .aitoggle {
   margin-left: auto;
@@ -702,21 +702,18 @@ article img {
 @font-face {
   font-family: "Koga JP";
   src: url(/koga-mono.woff) format("woff");
-  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF01-FF60;
-  size-adjust: 73%;
+  /* Keep Koga's four hand-drawn name glyphs in every locale. */
+  unicode-range: U+53E4, U+8CC0, U+5BDB, U+5FD7;
+  size-adjust: 72.7273%;
   font-display: swap;
 }
-:lang(ja) {
-  font-size: 16px;
-  font-family:
-    "Koga Mono", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-}
-:lang(ja) .glyph {
-  font-size: inherit;
-}
-header small {
-  font-size: 16px;
-  font-family: "Koga Mono", monospace;
+@font-face {
+  font-family: "Misaki Gothic";
+  src: url(/misaki-gothic.woff2) format("woff2");
+  unicode-range: U+3000-30FF, U+3400-9FFF, U+FF01-FFEF;
+  /* Scale 22px to 16px so each bitmap cell occupies two CSS pixels. */
+  size-adjust: 72.7273%;
+  font-display: swap;
 }
 header {
   min-height: 44px;
@@ -741,23 +738,32 @@ header {
   color: #25263c;
   background: #9be7d6;
 }
-@media (max-width: 640px) {
-  header aside {
-    display: none;
-  }
-  .languages button {
-    padding-inline: 5px;
-  }
-  header {
-    gap: 4px;
-  }
+.room {
+  gap: 10px;
+  white-space: nowrap;
 }
-@media (max-width: 390px) {
-  header > .glyph {
-    display: none;
+.languages {
+  flex: none;
+}
+@media (max-width: 480px) {
+  .room {
+    gap: 6px;
+  }
+  .room b,
+  .room > button {
+    padding-inline: 4px;
   }
   .languages button {
     padding-inline: 4px;
+  }
+}
+@media (max-width: 374px) {
+  .room b {
+    display: none;
+  }
+  .languages {
+    margin-left: 0;
+    margin-right: auto;
   }
 }
 @media (max-width: 760px) {
@@ -860,5 +866,7 @@ header {
 }
 
 @media (max-width: 440px) {
-  :lang(pt) nav button { font-size: 18px; }
+  :lang(pt) nav button {
+    font-size: 18px;
+  }
 }

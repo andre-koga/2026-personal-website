@@ -146,25 +146,42 @@ export default function Skyline({ night }) {
       }
       box(tx - 5, ty + 44, 12, 5, dark);
       box(tx - 4, ty + 45, 10, 2, cream);
-      for (let i = 0; i < 2; i++) {
-        let x = Math.floor(i ? w * 0.973 : w * 0.047),
-          y = Math.floor(h * (i ? 0.58 : 0.35));
+      const left = Math.floor(w * 0.047),
+        right = Math.floor(w * 0.973);
+      const top = Math.floor(h * 0.35),
+        bottom = Math.floor(h * 0.58);
+      // Connect each pair of insulators and continue into the next span offscreen.
+      function cable(x0, y0, x1, y1, sag) {
+        let last = y0;
+        for (let x = x0; x <= x1; x++) {
+          const t = (x - x0) / (x1 - x0);
+          const y = Math.round(y0 + (y1 - y0) * t + 4 * sag * t * (1 - t));
+          box(x, Math.min(y, last), 1, Math.abs(y - last) + 1, dark);
+          last = y;
+        }
+      }
+      for (const [dx, dy] of [
+        [-8, 1],
+        [8, 1],
+        [-4, 10],
+      ]) {
+        const a = left + dx,
+          b = right + dx;
+        const sag = Math.min(h * 0.17, w * 0.12);
+        cable(a - w, top + dy, a, top + dy, sag);
+        cable(a, top + dy, b, bottom + dy, sag);
+        cable(b, bottom + dy, b + w, bottom + dy, sag);
+      }
+      for (const [x, y] of [
+        [left, top],
+        [right, bottom],
+      ]) {
         box(x - 1, y, 3, h, dark);
         for (let z of [3, 12]) {
           box(x - 10, y + z, 21, 2, dark);
           for (let a of [-8, -4, 4, 8]) box(x + a, y + z - 2, 2, 3, dark);
         }
         box(x + 2, y + 18, 5, 9, dark);
-        for (let k = -12; k < w * 0.28; k++)
-          for (let offset of [1, 10, 14]) {
-            box(
-              x + (i ? -k : k),
-              y + offset + Math.floor(k * 0.68 - (k * k) / (w * 0.82)),
-              1,
-              1,
-              dark,
-            );
-          }
       }
       for (let i = 0; i < 2; i++)
         for (let j = 0; j < 52; j++) {

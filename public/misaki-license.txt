@@ -1,0 +1,9 @@
+Misaki Gothic (2021-05-05)
+Copyright (C) 2002-2021 Num Kadoma
+https://littlelimit.net/misaki.htm
+Converted from TrueType to WOFF2 for KogaChat.
+License: https://littlelimit.net/font.htm#license
+
+These fonts are free software.
+Unlimited permission is granted to use, copy, and distribute them, with or without modification, either commercially or noncommercially.
+THESE FONTS ARE PROVIDED "AS IS" WITHOUT WARRANTY.

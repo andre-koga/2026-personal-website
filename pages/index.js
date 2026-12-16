@@ -368,6 +368,14 @@ export default function Page() {
       <main className={mode === "Draw" ? "drawing" : ""}>
         <header>
           <Icon id="Chat" /> KogaChat <small>コガチャット</small>
+          <aside>
+            {time}
+            <Icon id="Signal" />
+            <Icon id="Battery" />
+          </aside>
+        </header>
+        <div className="room">
+          <b>{t.room}</b> <span className="room-label">{t.title}</span>{" "}
           <div className="languages" role="group" aria-label={t.language}>
             {[
               ["en", "EN", "English"],
@@ -387,14 +395,6 @@ export default function Page() {
               </button>
             ))}
           </div>
-          <aside>
-            {time}
-            <Icon id="Signal" />
-            <Icon id="Battery" />
-          </aside>
-        </header>
-        <div className="room">
-          <b>{t.room}</b> <span className="room-label">{t.title}</span>{" "}
           <button onClick={reset}>{t.reset}</button>
         </div>
         <section ref={log} role="log" aria-label={t.log} tabIndex={0}>
