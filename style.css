@@ -698,3 +698,61 @@ aside {
     padding-inline: 4px;
   }
 }
+@media screen and (min-width: 621px) and (max-height: 815px) {
+  #__next {
+    padding-block: 6px;
+  }
+  main {
+    padding-block: 10px 13px;
+  }
+  header {
+    padding-block: 3px;
+    font-size: 21px;
+  }
+  .room {
+    padding-block: 3px;
+  }
+  section {
+    height: clamp(230px, calc(100dvh - 449px), 365px);
+  }
+  .avatar .portrait {
+    width: 69px;
+    height: 69px;
+  }
+  .welcome {
+    gap: 12px;
+  }
+  .welcome h1 {
+    font-size: 25px;
+    margin: 0;
+  }
+  article {
+    margin-top: 20px;
+    padding-block: 17px 6px;
+  }
+  nav {
+    margin-block: 9px;
+  }
+  nav button {
+    min-height: 36px;
+  }
+  .console {
+    padding-block: 8px;
+  }
+  .compose {
+    margin-block: 7px 9px;
+  }
+  .actions button {
+    height: 31px;
+  }
+  .keys button {
+    height: 25px;
+    font-size: 16px;
+  }
+  .keys {
+    gap: 7px;
+  }
+  .brushes {
+    height: 121px;
+  }
+}

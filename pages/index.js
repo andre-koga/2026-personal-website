@@ -291,13 +291,13 @@ export default function Page() {
             </div>
             <div>
               <b>こんにちは！</b>
-              <h1>Hey, I’m Andre Koga.</h1>I’m a Georgia Tech CS grad and
-              co-founder of Harumi.
+              <h1>Hey, I’m Andre Koga.</h1>Georgia Tech CS grad and Harumi
+              co-founder.
             </div>
           </article>
           <article>
-            <strong>Andre</strong>What would you like to know? Ask me a question
-            or send me a doodle. <Icon id="cat" />
+            <strong>Andre</strong>Ask me a question or send me a doodle.{" "}
+            <Icon id="cat" />
           </article>
           {messages.map(({ body, image, mine, id }, i) => (
             <article className={mine ? "mine" : ""} key={i}>
@@ -309,6 +309,7 @@ export default function Page() {
                   <Icon id="cat" /> <Icon id="heart" />
                 </div>
               )}
+              {topics[id]?.[3] && <br />}
               {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
                 <a
                   target="_blank"
