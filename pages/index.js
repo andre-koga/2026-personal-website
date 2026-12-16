@@ -70,47 +70,83 @@ const sprites = {
     .replaceAll("/", "\n")
     .replaceAll(".", " "),
 };
+// Combine adjacent sprite pixels by ink so a portrait only needs a few SVG paths.
+function spritePaths(rows, start = 0) {
+  const paths = {};
+  rows.forEach((row, y) =>
+    [...row].forEach((ink, x) => {
+      if (ink !== " ")
+        paths[ink] =
+          (paths[ink] || "") + "M" + x + " " + (y + start) + "h1v1h-1z";
+    }),
+  );
+  return paths;
+}
+const inks = {
+  k: "#263447",
+  b: "#40485d",
+  g: "#7699b3",
+  p: "#ffdfba",
+  s: "#e8a183",
+  r: "#ff8589",
+  y: "#ffda62",
+  o: "#ff924f",
+  w: "#fff",
+};
+function paint(rows, offset) {
+  return Object.entries(spritePaths(rows, offset)).map(([ink, path]) => (
+    <path key={ink} fill={inks[ink]} d={path} />
+  ));
+}
+const face = sprites.face.split("\n");
+face[16] = face[16].replace("kk", "pp");
+const head = paint(face.slice(0, 19), 0),
+  shirt = paint(face.slice(18), 18);
+function Portrait({ active = true, speaking = false, cycles = 4 }) {
+  return (
+    <svg
+      className={[
+        "portrait",
+        active ? "awake" : "",
+        speaking ? "talking" : "",
+      ].join(" ")}
+      style={{ "--cycles": cycles }}
+      viewBox="0 0 23 23"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+    >
+      {shirt}
+      <g className="head">
+        {head}
+        <g className="blink">
+          <path fill="#fff" d="M6 11h3v3H6zM14 11h3v3h-3z" />
+          <path fill="#263447" d="M6 13h3v1H6zM14 13h3v1h-3z" />
+        </g>
+        <path fill="#ff9285" d="M7 16h2v1H7zM14 16h2v1h-2z" />
+        <path
+          className="smile"
+          fill="#263447"
+          d="M9 16h1v1H9zM10 17h3v1h-3zM13 16h1v1h-1z"
+        />
+        <g className="wide">
+          <path fill="#263447" d="M9 16h5v2h-5zM10 18h3v1h-3z" />
+          <path fill="#ff8589" d="M10 17h3v1h-3z" />
+        </g>
+        <path className="small-mouth" fill="#263447" d="M10 16h3v2h-3z" />
+      </g>
+    </svg>
+  );
+}
 function Icon({ id }) {
-  let rows = sprites[id].split("\n");
   return (
     <svg
       aria-hidden="true"
-      width={id === "face" ? 92 : 20}
-      className={id === "face" ? "portrait" : "glyph"}
-      viewBox={
-        "0 0 " + Math.max(...rows.map((x) => x.length)) + " " + rows.length
-      }
+      className="glyph"
+      width="20"
+      viewBox="0 0 10 10"
       shapeRendering="crispEdges"
     >
-      {rows.map((row, y) =>
-        [...row].map(
-          (c, x) =>
-            c != " " && (
-              <rect
-                key={x}
-                x={x}
-                y={y}
-                width="1"
-                height="1"
-                fill={
-                  id !== "face"
-                    ? "currentColor"
-                    : {
-                        k: "#263447",
-                        b: "#40485d",
-                        g: "#7699b3",
-                        p: "#ffdfba",
-                        s: "#e8a183",
-                        r: "#ff8589",
-                        y: "#ffda62",
-                        o: "#ff924f",
-                        w: "#fff",
-                      }[c]
-                }
-              />
-            ),
-        ),
-      )}
+      <path fill="currentColor" d={spritePaths(sprites[id].split("\n"))["#"]} />
     </svg>
   );
 }
@@ -259,10 +295,10 @@ export default function Page() {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
         />
-        <title>Andre Koga | KogaChat</title>
+        <title>Koga | KogaChat</title>
         <meta
           name="description"
-          content="Andre Koga’s computer science portfolio, projects and resume."
+          content="Koga’s computer science portfolio, projects and resume."
         />
       </Head>
       <Skyline />
@@ -282,53 +318,68 @@ export default function Page() {
           <div className="event">
             {ai
               ? "GPT-6 Luna · Text history sent to OpenAI"
-              : "Andre joined the room · Automated replies"}
+              : "Koga joined the room · Automated replies"}
           </div>
           <article className="welcome">
-            <strong>Andre</strong>
+            <strong>Koga</strong>
             <div className="avatar">
-              <Icon id="face" />
+              <Portrait active={!messages.length} />
             </div>
             <div>
               <b>こんにちは！</b>
-              <h1>Hey, I’m Andre Koga.</h1>Georgia Tech CS grad and Harumi
-              co-founder.
+              <h1>Hey, I’m Koga.</h1>Georgia Tech CS grad and Harumi co-founder.
             </div>
           </article>
           <article>
-            <strong>Andre</strong>Ask me a question or send me a doodle.{" "}
+            <strong>Koga</strong>Ask me a question or send me a doodle.{" "}
             <Icon id="cat" />
           </article>
           {messages.map(({ body, image, mine, id }, i) => (
-            <article className={mine ? "mine" : ""} key={i}>
-              <strong>{mine ? "You" : "Andre"}</strong>
-              {body}
-              {image && <img alt="Your drawing" src={image} />}
-              {id === "draw" && (
-                <div>
-                  <Icon id="cat" /> <Icon id="heart" />
+            <article className={mine ? "mine" : "reply"} key={i}>
+              <strong>{mine ? "You" : "Koga"}</strong>
+              {!mine && (
+                <div className="avatar reply-face">
+                  <Portrait
+                    active={i === messages.length - 1}
+                    speaking={i === messages.length - 1}
+                    cycles={Math.min(
+                      8,
+                      Math.max(3, Math.ceil(body.length / 32)),
+                    )}
+                  />
                 </div>
               )}
-              {topics[id]?.[3] && <br />}
-              {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  key={url}
-                  href={url}
-                >
-                  {label}
-                </a>
-              ))}
-              {id === "resume" && (
-                <button onClick={() => window.print()}>Print / Save PDF</button>
-              )}
+              <div className="message-text">
+                {body}
+                {image && <img alt="Your drawing" src={image} />}
+                {id === "draw" && (
+                  <div>
+                    <Icon id="cat" /> <Icon id="heart" />
+                  </div>
+                )}
+                {topics[id]?.[3] && <br />}
+                {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    key={url}
+                    href={url}
+                  >
+                    {label}
+                  </a>
+                ))}
+                {id === "resume" && (
+                  <button onClick={() => window.print()}>
+                    Print / Save PDF
+                  </button>
+                )}
+              </div>
             </article>
           ))}
           {failed && (
             <div className="event">Luna unavailable · Used a saved reply</div>
           )}
-          {typing && <div className="event">Andre is typing...</div>}
+          {typing && <div className="event">Koga is typing...</div>}
         </section>
         <nav aria-label="Suggested messages">
           {choices.map((key, i) => (
@@ -394,7 +445,7 @@ export default function Page() {
               <textarea
                 ref={input}
                 hidden={mode === "Draw"}
-                aria-label="Message Andre"
+                aria-label="Message Koga"
                 maxLength={280}
                 value={draft}
                 placeholder="Ask me anything…"
@@ -507,7 +558,7 @@ export default function Page() {
         </div>
       </main>
       <div className="print">
-        <h1>Andre Koga</h1>github.com/andre-koga
+        <h1>Koga</h1>github.com/andre-koga
         <h2>Experience & education</h2>
         {topics.resume[1]}
         <h2>Selected projects</h2>

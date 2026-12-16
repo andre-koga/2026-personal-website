@@ -756,3 +756,120 @@ aside {
     height: 121px;
   }
 }
+.reply {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.reply-face {
+  position: sticky;
+  top: 10px;
+  padding: 3px 4px 0;
+}
+.reply-face .portrait {
+  width: 46px;
+  height: 46px;
+}
+.portrait {
+  display: block;
+  overflow: visible;
+}
+.blink,
+.wide,
+.small-mouth {
+  opacity: 0;
+}
+.message-text {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .awake .blink {
+    animation: wink 5.6s steps(1, end) infinite;
+  }
+  .talking .smile {
+    animation: smile 640ms steps(1, end) var(--cycles);
+  }
+  .talking .wide {
+    animation: wide 640ms steps(1, end) var(--cycles);
+  }
+  .talking .small-mouth {
+    animation: small-mouth 640ms steps(1, end) var(--cycles);
+  }
+  .talking .head {
+    animation: nod 640ms steps(1, end) var(--cycles);
+  }
+}
+@keyframes wink {
+  0%,
+  32%,
+  88%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  29%,
+  85%,
+  91% {
+    opacity: 1;
+  }
+}
+@keyframes smile {
+  0%,
+  42%,
+  72% {
+    opacity: 0;
+  }
+  30%,
+  60%,
+  87%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes wide {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  18%,
+  87%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes small-mouth {
+  0%,
+  30%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  42% {
+    opacity: 1;
+  }
+}
+@keyframes nod {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  12%,
+  72% {
+    transform: translateY(-1px);
+  }
+  36%,
+  86% {
+    transform: translateY(0);
+  }
+}
+@media (max-width: 620px) {
+  .reply {
+    gap: 7px;
+  }
+  .reply-face {
+    padding: 2px 1px 0;
+  }
+}

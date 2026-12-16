@@ -61,7 +61,7 @@ export const topics = {
   ],
   about: [
     "Tell me about yourself",
-    "Hi! I’m Andre Koga, or 古賀寛志. I studied computer science at Georgia Tech and co-founded Harumi. I like exploring how machines learn and how games are designed.",
+    "Hi! I’m Koga, or 古賀寛志. I studied computer science at Georgia Tech and co-founded Harumi. I like exploring how machines learn and how games are designed.",
     ["why", "school", "job"],
   ],
   draw: [
