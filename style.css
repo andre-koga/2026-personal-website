@@ -5,9 +5,10 @@ body {
   margin: 0;
   color: #263447;
   font:
-    16px/1.5 "Courier New",
-    monospace;
-  background-color: #b4eedf;
+    16px/1.5 "DM Sans",
+    "DM Sans",
+    sans-serif;
+  background-color: #99cafa;
   background-image:
     linear-gradient(#ffffff38 1px, transparent 1px),
     linear-gradient(90deg, #ffffff38 1px, transparent 1px);
@@ -30,7 +31,7 @@ main {
   width: min(868px, 100%);
   background: #dce4e7;
   border: 4px solid;
-  border-radius: 17px;
+  border-radius: 0;
   padding: 12px;
   box-shadow:
     inset 0 3px white,
@@ -55,7 +56,9 @@ header {
   color: white;
   padding: 7px 16px;
   border-radius: 6px 6px 0 0;
-  font: bold 24px monospace;
+  font:
+    bold 24px "DM Sans",
+    sans-serif;
   letter-spacing: -1px;
 }
 small {
@@ -65,7 +68,9 @@ small {
 aside,
 .room span {
   margin-left: auto;
-  font: bold 16px monospace;
+  font:
+    bold 16px "DM Sans",
+    sans-serif;
   letter-spacing: 1px;
 }
 #__next {
@@ -77,12 +82,14 @@ main {
   padding: 10px;
 }
 button {
-  font: bold 15px monospace;
+  font:
+    bold 15px "DM Sans",
+    sans-serif;
   color: inherit;
   cursor: pointer;
   background: #f8fcff;
   border: 2px solid #47596b;
-  border-radius: 6px;
+  border-radius: 0;
   justify-content: center;
   box-shadow:
     inset 0 -3px #0002,
@@ -114,7 +121,7 @@ button:disabled {
   background: #24655f;
   color: white;
   padding: 1px 10px;
-  border-radius: 5px;
+  border-radius: 0;
 }
 .room button {
   margin-left: auto;
@@ -131,7 +138,9 @@ section {
   scrollbar-color: #657c90 #cedae3;
 }
 .event {
-  font: bold 13px/22px monospace;
+  font:
+    bold 13px/22px "DM Sans",
+    sans-serif;
   text-align: center;
   color: #46606f;
 }
@@ -140,7 +149,7 @@ article,
   background: repeating-linear-gradient(white 0 25px, #dbe8ef 25px 26px);
   position: relative;
   border: 2px solid #536475;
-  border-radius: 9px;
+  border-radius: 0;
   box-shadow: 0 3px #b3c2ce;
   line-height: 26px;
 }
@@ -160,9 +169,11 @@ strong {
   top: -13px;
   left: 12px;
   border: 2px solid;
-  border-radius: 5px;
+  border-radius: 0;
   background: #ffb379;
-  font: bold 15px/22px monospace;
+  font:
+    bold 15px/22px "DM Sans",
+    sans-serif;
   padding: 0 12px;
 }
 .mine {
@@ -193,7 +204,7 @@ article button {
 .avatar {
   background: #ffedba;
   border: 2px solid;
-  border-radius: 7px;
+  border-radius: 0;
   display: flex;
   padding: 6px 7px 0;
 }
@@ -202,7 +213,9 @@ article button {
   font-size: 14px;
 }
 h1 {
-  font: bold clamp(20px, 3vw, 30px)/1.2 monospace;
+  font:
+    bold clamp(20px, 3vw, 30px)/1.2 "DM Sans",
+    sans-serif;
   letter-spacing: -0.05em;
   margin: 1px 0 5px;
   text-shadow: 2px 2px #94e7d1;
@@ -224,7 +237,7 @@ nav svg {
 .console {
   background: #adbfcd;
   border: 2px solid #55687b;
-  border-radius: 8px;
+  border-radius: 0;
   padding: 8px;
 }
 .modes,
@@ -240,7 +253,9 @@ nav svg {
 .modes span {
   margin-left: auto;
   align-self: center;
-  font: bold 13px monospace;
+  font:
+    bold 13px "DM Sans",
+    sans-serif;
 }
 .compose {
   margin: 7px 0 9px;
@@ -252,7 +267,7 @@ nav svg {
   overflow: hidden;
 }
 textarea,
-canvas {
+.paper canvas {
   width: 100%;
   height: 100%;
   position: absolute;
@@ -261,7 +276,9 @@ canvas {
   background: transparent;
   border: none;
   resize: none;
-  font: 17px/26px monospace;
+  font:
+    17px/26px "DM Sans",
+    sans-serif;
   padding: 6px 10px;
   color: #243746;
 }
@@ -269,7 +286,7 @@ textarea:focus {
   outline: 2px solid teal;
   outline-offset: -3px;
 }
-canvas {
+.paper canvas {
   cursor: crosshair;
   padding: 0;
 }
@@ -434,3 +451,191 @@ i {
     font-size: 14px;
   }
 }
+.sky {
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+main {
+  --edge: #292b49;
+  color: var(--edge);
+  background: #e0dcf6;
+  border: 4px solid var(--edge);
+  box-shadow:
+    inset 4px 4px #fff,
+    inset -4px -4px #988fbd,
+    0 4px var(--edge),
+    0 8px #51517a,
+    0 12px var(--edge),
+    -4px 0 var(--edge),
+    4px 0 var(--edge);
+  clip-path: polygon(
+    0 16px,
+    8px 16px,
+    8px 8px,
+    16px 8px,
+    16px 0,
+    calc(100% - 16px) 0,
+    calc(100% - 16px) 8px,
+    calc(100% - 8px) 8px,
+    calc(100% - 8px) 16px,
+    100% 16px,
+    100% calc(100% - 12px),
+    calc(100% - 8px) calc(100% - 12px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 16px) calc(100% - 4px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    16px calc(100% - 4px),
+    8px calc(100% - 4px),
+    8px calc(100% - 12px),
+    0 calc(100% - 12px)
+  );
+  padding: 14px 16px 20px;
+}
+header {
+  background: #393960;
+  box-shadow:
+    inset 0 3px #615e92,
+    inset 0 -3px #242442;
+}
+.room {
+  background: #95ebd6;
+  box-shadow:
+    inset 0 3px #cefff1,
+    inset 0 -3px #53b9b1;
+}
+section {
+  background-color: #e1e3f5;
+  background-image:
+    linear-gradient(90deg, #cdd1ea 1px, transparent 1px),
+    linear-gradient(#cdd1ea 1px, transparent 1px);
+  background-size: 12px 12px;
+  box-shadow: inset 3px 3px #928db577;
+  scrollbar-gutter: stable;
+}
+article,
+textarea {
+  font-family: "Pictochat", "Nintendo DS BIOS", "DotGothic16", sans-serif;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+article {
+  min-width: 112px;
+  padding: 22px 14px 10px;
+  position: relative;
+  margin-top: 24px;
+  border: 0;
+  box-shadow:
+    0 -2px var(--edge),
+    0 2px var(--edge),
+    -2px 0 var(--edge),
+    2px 0 var(--edge),
+    0 5px #aaabc9;
+  background-size: 100% 26px;
+}
+strong {
+  top: -12px;
+  left: 8px;
+  padding: 0 12px;
+  line-height: 22px;
+  white-space: nowrap;
+  box-shadow: inset 0 2px #ffffff99;
+}
+.mine strong {
+  right: 8px;
+}
+.mine {
+  background-color: #f2fffb;
+}
+h1 {
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-shadow: none;
+}
+button {
+  border: 0;
+  box-shadow:
+    inset 2px 2px #ffffffbc,
+    inset -2px -3px #69658a52,
+    -2px 0 var(--edge),
+    2px 0 var(--edge),
+    0 -2px var(--edge),
+    0 2px var(--edge),
+    0 4px #666287;
+  transition: none;
+}
+button:disabled {
+  color: inherit;
+}
+nav {
+  gap: 10px;
+  margin: 13px 2px;
+}
+nav button {
+  background: #ffedba;
+}
+.console {
+  background: #b6b6dc;
+  border: 2px solid var(--edge);
+  box-shadow:
+    inset 3px 3px #9393c2,
+    inset -3px -3px #ece8ff;
+  padding: 12px;
+}
+.modes,
+.keys > div {
+  gap: 7px;
+}
+.keys,
+.actions {
+  gap: 8px;
+}
+.keys button {
+  height: 29px;
+  font-weight: 600;
+}
+.aitoggle {
+  margin-left: auto;
+}
+.keys button:active {
+  background: #77e0d2;
+}
+.keys > div:last-child button:nth-child(3) {
+  flex: 4;
+}
+.compose {
+  margin: 10px 0 12px;
+}
+.paper {
+  border-color: var(--edge);
+}
+@media (max-width: 620px) {
+  main {
+    padding: 9px 9px 13px;
+    border-width: 3px;
+  }
+  article {
+    font-size: 16px;
+    padding: 20px 8px 8px;
+  }
+  section {
+    padding: 5px 9px 12px;
+  }
+  .keys > div {
+    gap: 5px;
+  }
+  .keys button {
+    height: 28px;
+  }
+  .console {
+    padding: 8px;
+  }
+  .modes button {
+    padding: 4px 6px;
+  }
+  nav button {
+    min-height: 70px;
+  }
+}
+@font-face{font-family:Pictochat;src:local("Pictochat"),local("Nintendo DS BIOS");font-display:swap}

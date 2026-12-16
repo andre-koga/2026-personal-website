@@ -55,7 +55,7 @@ export const topics = {
   ],
   contact: [
     "How can I reach you?",
-    "This chat runs locally, so I won’t receive your messages here. Send me a note on LinkedIn or find my code on GitHub.",
+    "I won’t receive your messages here. Send me a note on LinkedIn or find my code on GitHub.",
     ["resume", "projects", "job"],
     { LinkedIn: "https://www.linkedin.com/in/andrehkoga/", GitHub: github },
   ],
