@@ -1,22 +1,80 @@
 const github = "https://github.com/andre-koga",
   course = github + "/blob/main/coursework.md";
 export const topics = {
+  apps: [
+    "Apps",
+    "Upwards tracks habits, Ease generates sound for stretching, and Buzzify turns listening history into a recap. Which one sounds interesting?",
+    ["up", "ease", "buzz"],
+  ],
+  models: [
+    "AI & ML",
+    "I’ve worked on language detection with MiniLang, a data assistant for SLB with InsightAI, and a study tool called Crystal.",
+    ["mini", "insight", "crystal"],
+  ],
+  tools: [
+    "Tools",
+    "Doushikei drills Japanese verbs. AnyLeet runs coding exercises offline. Symbolizer looks at how code gets written in VS Code.",
+    ["jp", "leet", "symbol"],
+  ],
+  up: [
+    "Upwards",
+    "I wanted a record of what happened on a particular day. Upwards puts timed sessions next to journal notes and saves each day’s streak, so a missed habit today won’t change yesterday’s record.",
+    ["ease", "buzz", "projects"],
+    { GitHub: "https://github.com/andre-koga/upwards" },
+  ],
+  ease: [
+    "Ease",
+    "I built Ease for stretching and meditation. It generates ambient sound in your browser with the Web Audio API. Install it once and you can use it offline without an account.",
+    ["up", "buzz", "projects"],
+    { GitHub: "https://github.com/andre-koga/stretch" },
+  ],
+  buzz: [
+    "Buzzify",
+    "What if you could make a Spotify recap whenever you wanted? I was the product owner on our Android team and worked on the Spotify API so friends could compare listening histories.",
+    ["insight", "up", "projects"],
+    { GitHub: "https://github.com/andre-koga/buzzify" },
+  ],
+  insight: [
+    "InsightAI",
+    "On our project for SLB, I prototyped the interface and built the Next.js app. People could ask questions about data in plain language. Our team used FastAPI and Llama behind the scenes.",
+    ["crystal", "mini", "projects"],
+    { GitHub: "https://github.com/andre-koga/insightai" },
+  ],
+  crystal: [
+    "Crystal",
+    "In Crystal you explain a concept in your own words. The AI asks follow-up questions, and a graph shows how your topics connect. I’m still building the prototype.",
+    ["insight", "mini", "projects"],
+    { GitHub: "https://github.com/andre-koga/crystal" },
+  ],
+  symbol: [
+    "Symbolizer",
+    "My VS Code extension measures typing and bulk edits. It estimates which changes look like typing from their size and timing. A paste can look like an AI edit, so it can’t prove authorship.",
+    ["leet", "jp", "projects"],
+    { GitHub: "https://github.com/andre-koga/symbolize" },
+  ],
+  noic: [
+    "NOIC",
+    "At NOIC, a Brazilian nonprofit that helps students prepare for science olympiads, I led dozens of volunteers. I redesigned and rebuilt the site twice, from the interface to the backend.",
+    ["job", "insight", "resume"],
+    { NOIC: "https://noic.com.br" },
+  ],
+
   projects: [
     "What have you built?",
-    "I built MiniLang to compare language detectors, Doushikei for Japanese practice, and AnyLeet for offline coding. Which one should we dig into?",
-    ["mini", "jp", "leet"],
+    "I’ve built apps for everyday routines, AI projects for learning and data, and tools for practicing Japanese and coding.",
+    ["apps", "models", "tools"],
     { "All repositories": github + "?tab=repositories" },
   ],
   mini: [
     "MiniLang",
-    "How much machinery does it take to tell which language a sentence is in? I compared Naive Bayes, SVM, random forests and a transformer. The repo includes the benchmarks and a Python quickstart.",
-    ["skills", "jp", "projects"],
+    "How much machinery does it take to tell which language a sentence is in? My team compared Naive Bayes, SVM, random forests and a transformer. The repo includes the benchmarks and a Python quickstart.",
+    ["insight", "crystal", "projects"],
     { "MiniLang on GitHub": github + "/minilang" },
   ],
   jp: [
     "Doushikei",
     "動詞形 is my Japanese verb trainer. Type in romaji and it converts your answer into Japanese. You can practice polite, plain, negative and even causative forms. I built it with Next.js and Tailwind.",
-    ["leet", "mini", "projects"],
+    ["leet", "symbol", "projects"],
     { "Verb trainer source": github + "/japanese-verb-conjugator" },
   ],
   leet: [
@@ -27,21 +85,21 @@ export const topics = {
   ],
   resume: [
     "Can I see your resume?",
-    "Here’s the short version. I’m CTO and co-founder at Harumi. I graduated with honors in computer science from Georgia Tech, where I also served on the Big Data Big Impact board.",
+    "Here’s the short version. I’m CTO and co-founder at Harumi and a 2026 Georgia Tech CS graduate. My one-page resume covers my work at Harumi, the SLB project, NOIC and four software projects.",
     ["job", "school", "skills"],
     { Coursework: course },
   ],
   school: [
     "Where did you study?",
-    "I earned my BS in Computer Science with honors at Georgia Tech. In my first year, I was a board member at Big Data Big Impact. Go Jackets!",
+    "I graduated from Georgia Tech in 2026 with honors in CS. My two threads were Intelligence and Media, so I got to study machine learning alongside computer animation and procedural generation.",
     ["why", "projects", "job"],
     { "My coursework": course },
   ],
   job: [
     "What do you do at Harumi?",
-    "I’m a co-founder and CTO at Harumi. For questions about what we’re building or working together, the best place to reach me is LinkedIn.",
-    ["contact", "projects", "resume"],
-    { LinkedIn: "https://www.linkedin.com/in/andrehkoga/" },
+    "I’m Harumi’s co-founder and CTO. We help manufacturers plan production and inventory. My work includes the editor and collaboration tools that teams use to plan together.",
+    ["noic", "insight", "contact"],
+    { Harumi: "https://harumi.io" },
   ],
   skills: [
     "What’s your stack?",
@@ -84,17 +142,32 @@ export function match(input, prev) {
   let q = input
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC");
+  for (const [id, re] of Object.entries({
+    up: /upwards|habit|streak|diario|習慣|日記/,
+    buzz: /buzzify|spotify|listening recap/,
+    ease: /\bease\b|stretch|medita|alongamento|瞑想|ストレッチ/,
+    symbol: /symboliz|vscode|vs code|telemetry/,
+    insight: /insight\s?ai|\bslb\b/,
+    noic: /noic|olympiad|olimpiada|volunteer|voluntario|ボランティア/,
+    crystal: /crystal|knowledge graph/,
+    models: /^(ai & ml|ia e ml|ai・機械学習)|ai projects|projetos de ia/,
+    tools: /^(tools|ferramentas|ツール)$/,
+    apps: /^apps$|^アプリ$/,
+  }))
+    if (re.test(q)) return id;
+  if (["apps", "models", "tools", "projects"].includes(prev)) {
+    const options = topics[prev][2];
+    if (/primeir|一つ目|^(first|1|one)\b/.test(q)) return options[0];
+    if (/segund|二つ目|^(second|2|two)\b/.test(q)) return options[1];
+    if (/terceir|三つ目|^(third|3|three|last)\b/.test(q)) return options[2];
+  }
   if (
-    ["mini", "jp", "leet"].includes(prev) &&
-    /^(mais|codigo|link|detalhes|もっと|詳しく|コード)/.test(q)
+    topics[prev]?.[3] &&
+    /^(link|repo|source|code|demo|codigo|コード|リンク)[?!. ]*$/.test(q)
   )
     return prev;
-  if (prev === "projects") {
-    if (/primeir|一つ目/.test(q)) return "mini";
-    if (/segund|二つ目/.test(q)) return "jp";
-    if (/terceir|三つ目/.test(q)) return "leet";
-  }
   for (const [id, re] of Object.entries({
     resume: /curriculo|履歴書/,
     contact: /contato|falar com|連絡|メール/,
@@ -117,11 +190,6 @@ export function match(input, prev) {
     )
   )
     return prev;
-  if (prev === "projects") {
-    if (/^(first|1|one)\b/.test(q)) return "mini";
-    if (/^(second|2|two)\b/.test(q)) return "jp";
-    if (/^(third|3|three|last)\b/.test(q)) return "leet";
-  }
   for (let [id, re] of Object.entries({
     resume: /resume|\bcv\b|pdf|履歴/,
     contact:

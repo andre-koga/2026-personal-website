@@ -22,7 +22,11 @@ const text = {
   ],
   you: ["You", "Você", "あなた"],
   image: ["Your drawing", "Seu desenho", "あなたの絵"],
-  print: ["Print / Save PDF", "Imprimir / Salvar PDF", "印刷 / PDF保存"],
+  print: [
+    "Download resume (PDF)",
+    "Baixar currículo (PDF)",
+    "履歴書をダウンロード (PDF)",
+  ],
   failure: [
     "Luna unavailable · Saved reply",
     "Luna indisponível · Resposta pronta",
@@ -62,16 +66,67 @@ const text = {
 };
 const translations = {
   pt: {
+    apps: [
+      "Apps",
+      "Apps",
+      "O Upwards registra hábitos, o Ease cria sons para alongamentos e o Buzzify faz uma retrospectiva musical. Qual você quer conhecer?",
+    ],
+    models: [
+      "IA e ML",
+      "IA e ML",
+      "Trabalhei com identificação de idiomas no MiniLang, consulta de dados da SLB no InsightAI e estudo por perguntas no Crystal.",
+    ],
+    tools: [
+      "Código",
+      "Ferramentas",
+      "O Doushikei ajuda a treinar verbos em japonês. O AnyLeet roda exercícios offline. O Symbolizer analisa edições no VS Code.",
+    ],
+    up: [
+      "Upwards",
+      "Upwards",
+      "Queria lembrar como foi cada dia. O Upwards reúne sessões cronometradas e anotações, e salva a sequência de cada hábito por dia. Se eu parar hoje, o registro de ontem continua igual.",
+    ],
+    ease: [
+      "Ease",
+      "Ease",
+      "Criei o Ease para alongamento e meditação. O navegador gera sons ambientes com a Web Audio API. Depois de instalar, dá para usar offline e sem conta.",
+    ],
+    buzz: [
+      "Buzzify",
+      "Buzzify",
+      "E se desse para fazer uma retrospectiva do Spotify a qualquer hora? Fui o product owner do nosso app Android e trabalhei na integração com a API do Spotify para amigos compararem o que ouviram.",
+    ],
+    insight: [
+      "InsightAI",
+      "InsightAI",
+      "No projeto para a SLB, fiz o protótipo da interface e desenvolvi o app em Next.js. A ideia era consultar dados em linguagem natural. Usamos FastAPI e Llama no servidor.",
+    ],
+    crystal: [
+      "Crystal",
+      "Crystal",
+      "No Crystal você explica um conceito com suas palavras. A IA faz perguntas e um grafo mostra as conexões entre os temas. O protótipo ainda está em desenvolvimento.",
+    ],
+    symbol: [
+      "Symbolizer",
+      "Symbolizer",
+      "Minha extensão do VS Code compara digitação e inserções em bloco. Uma colagem pode parecer uma edição feita por IA, então a estimativa não comprova autoria.",
+    ],
+    noic: [
+      "NOIC",
+      "NOIC",
+      "No NOIC, uma organização brasileira que prepara alunos para olimpíadas científicas, coordenei dezenas de voluntários. Refiz o site duas vezes, do design ao backend.",
+    ],
+
     projects: [
       "Projetos",
       "O que você criou?",
-      "Criei o MiniLang para comparar modelos de identificação de idiomas, o Doushikei para praticar japonês e o AnyLeet para programar offline. Qual deles te interessa?",
+      "Escolha uma categoria. Tenho apps para o dia a dia, projetos de IA e ferramentas para praticar japonês e programação.",
       "Repositórios",
     ],
     mini: [
       "MiniLang",
       "MiniLang",
-      "Quanta computação é necessária para identificar o idioma de uma frase? Comparei Naive Bayes, SVM, florestas aleatórias e um transformer. No repositório tem os resultados e um guia em Python.",
+      "Quanta computação é necessária para identificar o idioma de uma frase? Minha equipe comparou Naive Bayes, SVM, florestas aleatórias e um transformer. No repositório tem os resultados e um guia em Python.",
       "MiniLang no GitHub",
     ],
     jp: [
@@ -95,13 +150,13 @@ const translations = {
     school: [
       "Estudos",
       "Onde você estudou?",
-      "Me formei com honras em Ciência da Computação na Georgia Tech. No primeiro ano, fiz parte da diretoria do Big Data Big Impact. Go Jackets!",
+      "Me formei com honras em Ciência da Computação na Georgia Tech em 2026. Escolhi Inteligência e Mídia e estudei aprendizado de máquina, animação e geração procedural.",
       "Minhas disciplinas",
     ],
     job: [
       "Harumi",
       "Qual é seu papel na Harumi?",
-      "Sou cofundador e CTO da Harumi. Se quiser saber mais sobre o que estamos criando ou conversar sobre parcerias, me chame no LinkedIn.",
+      "Sou cofundador e CTO da Harumi. Ajudamos indústrias a planejar a produção e o estoque. Trabalho no editor e nas ferramentas de colaboração.",
     ],
     skills: [
       "Stack",
@@ -123,7 +178,7 @@ const translations = {
       "Fale sobre você",
       "Oi! Sou o Koga, ou 古賀寛志. Estudei Ciência da Computação na Georgia Tech e cofundei a Harumi. Gosto de entender como as máquinas aprendem e como os jogos são criados.",
     ],
-    system: ["System", "Sistema", "端末入力"],
+
     draw: [
       "",
       "",
@@ -137,10 +192,61 @@ const translations = {
     ],
   },
   ja: {
+    apps: [
+      "アプリ",
+      "アプリ",
+      "習慣を記録するUpwards、ストレッチ用の音を作るEase、音楽の履歴をまとめるBuzzifyがあります。",
+    ],
+    models: [
+      "AI・機械学習",
+      "AI・機械学習",
+      "言語を識別するMiniLang、SLBのデータを調べるInsightAI、質問で学ぶCrystalがあります。",
+    ],
+    tools: [
+      "ツール",
+      "ツール",
+      "動詞形で日本語を、AnyLeetでプログラミングを練習できます。SymbolizerはVS Codeでの編集を分析します。",
+    ],
+    up: [
+      "Upwards",
+      "Upwards",
+      "その日何をしたかを振り返るためにUpwardsを作りました。作業時間と日記を並べ、連続記録を日ごとに保存するので、今日休んでも昨日の記録は変わりません。",
+    ],
+    ease: [
+      "Ease",
+      "Ease",
+      "Easeはストレッチと瞑想のアプリです。Web Audio APIで環境音を作ります。インストール後はアカウント不要でオフラインでも使えます。",
+    ],
+    buzz: [
+      "Buzzify",
+      "Buzzify",
+      "好きなときにSpotifyの再生履歴を友達と比べられるAndroidアプリです。チームのプロダクトオーナーとしてSpotify APIの連携を担当しました。",
+    ],
+    insight: [
+      "InsightAI",
+      "InsightAI",
+      "SLB向けのプロジェクトで画面の試作とNext.jsアプリの開発を担当しました。自然な言葉でデータについて質問できる仕組みにFastAPIとLlamaを使いました。",
+    ],
+    crystal: [
+      "Crystal",
+      "Crystal",
+      "Crystalは自分の言葉で概念を説明するとAIが質問を返す学習ツールです。テーマのつながりをグラフで表示します。現在試作中です。",
+    ],
+    symbol: [
+      "Symbolizer",
+      "Symbolizer",
+      "VS Codeの拡張機能で入力と一括編集を集計します。貼り付けもAIによる編集に見える場合があり、作者を特定することはできません。",
+    ],
+    noic: [
+      "NOIC",
+      "NOIC",
+      "ブラジルで科学オリンピックの準備を支援するNOICで、数十人のボランティアをまとめました。デザインからサーバー側までサイトを二度作り直しました。",
+    ],
+
     projects: [
       "作品",
       "何を作ったの？",
-      "言語を判別するMiniLang、日本語の動詞を練習する動詞形、オフラインでプログラミングを練習するAnyLeetを作りました。どれが気になりますか？",
+      "日常で使うアプリ、AIや機械学習の作品、日本語やプログラミングを練習するツールがあります。",
       "リポジトリ一覧",
     ],
     mini: [
@@ -170,13 +276,13 @@ const translations = {
     school: [
       "学歴",
       "どこで勉強したの？",
-      "ジョージア工科大学で計算機科学を学び、優等で卒業しました。1年生のときはBig Data Big Impactの運営メンバーでした。",
+      "2026年にジョージア工科大学の計算機科学科を優等で卒業しました。知能とメディアを選び、機械学習、アニメーション、自動生成を学びました。",
       "履修科目",
     ],
     job: [
       "Harumi",
       "Harumiでの仕事は？",
-      "Harumiの共同創業者兼CTOです。開発内容や協業についてはLinkedInでご連絡ください。",
+      "Harumiの共同創業者兼CTOです。製造業の生産計画と在庫管理を支援しています。エディタと共同作業の機能を担当しています。",
     ],
     skills: [
       "技術",
@@ -198,7 +304,7 @@ const translations = {
       "自己紹介して",
       "古賀寛志です。Kogaと呼んでください。ジョージア工科大学で計算機科学を学び、Harumiを共同創業しました。機械学習やゲームデザインに興味があります。",
     ],
-    system: ["System", "Sistema", "端末入力"],
+
     draw: [
       "",
       "",

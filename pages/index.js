@@ -115,6 +115,16 @@ import Skyline from "../Skyline";
 import { locale } from "../locales.mjs";
 import { match } from "../replies.mjs";
 const shortLabels = {
+  apps: "Apps",
+  models: "AI & ML",
+  tools: "Tools",
+  up: "Upwards",
+  ease: "Ease",
+  buzz: "Buzzify",
+  insight: "InsightAI",
+  crystal: "Crystal",
+  symbol: "Symbolizer",
+  noic: "NOIC",
   projects: "Work",
   resume: "Resume",
   contact: "Contact",
@@ -484,7 +494,13 @@ export default function Page() {
                     </a>
                   ))}
                   {id === "resume" && (
-                    <button onClick={() => window.print()}>{t.print}</button>
+                    <a
+                      className="download"
+                      download
+                      href="/Andre-Koga-Resume.pdf"
+                    >
+                      <Icon id="Resume" /> {t.print}
+                    </a>
                   )}
                 </div>
               </article>
@@ -504,6 +520,16 @@ export default function Page() {
               <Icon
                 id={
                   {
+                    apps: "Projects",
+                    models: "Spark",
+                    tools: "Code",
+                    up: "Study",
+                    buzz: "Signal",
+                    ease: "Spark",
+                    insight: "Code",
+                    crystal: "Study",
+                    symbol: "Code",
+                    noic: "Study",
                     projects: "Projects",
                     resume: "Resume",
                     contact: "Contact",
@@ -685,7 +711,7 @@ export default function Page() {
         <h2>{t.experience}</h2>
         {topics.resume[1]}
         <h2>{t.selected}</h2>
-        {["mini", "jp", "leet"].map((k) => (
+        {["up", "mini", "buzz", "ease"].map((k) => (
           <div key={k}>
             <h3>{topics[k][0]}</h3>
             {topics[k][1]}
