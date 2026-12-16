@@ -887,3 +887,10 @@ article a.download {
 article a.download:hover {
   background: #ffdc8b;
 }
+
+/* Avoid flashing the desktop keyboard before mobile detection runs. */
+@media (max-width: 760px), (any-pointer: coarse) {
+  .keys[data-mobile="false"] {
+    display: none;
+  }
+}

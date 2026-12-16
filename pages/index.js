@@ -128,6 +128,7 @@ const shortLabels = {
   projects: "Work",
   resume: "Resume",
   contact: "Contact",
+  ranking: "Ranking",
   mini: "MiniLang",
   jp: "Verbs",
   leet: "AnyLeet",
@@ -178,7 +179,9 @@ export default function Page() {
     );
     const update = () => {
       setMobile(media.matches);
-      if (!media.matches) change((m) => (m === "System" ? "ABC" : m));
+      change((current) =>
+        current === "Draw" ? current : media.matches ? "System" : "ABC",
+      );
     };
     update();
     media.addEventListener("change", update);
@@ -290,7 +293,7 @@ export default function Page() {
     busy(false);
     clear();
     edit("");
-    change("ABC");
+    change(mobile ? "System" : "ABC");
   }
   useEffect(() => {
     const tick = () => {
@@ -538,6 +541,7 @@ export default function Page() {
                     why: "Spark",
                     job: "Work",
                     skills: "Code",
+                    ranking: "Code",
                     mini: "Code",
                     leet: "Code",
                   }[key] || "Chat"
@@ -670,7 +674,7 @@ export default function Page() {
               )}
             </div>
           ) : mode === "System" ? null : (
-            <div className="keys">
+            <div className="keys" data-mobile={mobile}>
               {(mode === "ABC"
                 ? ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
                 : ["1234567890", "@#$%&*+-=", "()[]/:;"]
@@ -711,7 +715,7 @@ export default function Page() {
         <h2>{t.experience}</h2>
         {topics.resume[1]}
         <h2>{t.selected}</h2>
-        {["up", "mini", "buzz", "ease"].map((k) => (
+        {["leet", "ranking", "up", "mini"].map((k) => (
           <div key={k}>
             <h3>{topics[k][0]}</h3>
             {topics[k][1]}

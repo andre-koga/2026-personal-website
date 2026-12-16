@@ -66,6 +66,12 @@ const text = {
 };
 const translations = {
   pt: {
+    ranking: [
+      "Vagas",
+      "Ranking de vagas",
+      "Na Georgia Tech, criei um modelo que usa palavras-chave para ordenar vagas de acordo com um currículo. Na comparação com uma rede neural, os dois acertaram a primeira opção com a mesma frequência.",
+      "Projeto e relatório",
+    ],
     apps: [
       "Apps",
       "Apps",
@@ -192,6 +198,12 @@ const translations = {
     ],
   },
   ja: {
+    ranking: [
+      "求人検索",
+      "求人検索",
+      "ジョージア工科大学で、履歴書のキーワードを使って求人に順位を付けるモデルを作りました。ニューラルネットワークと比べたところ、正しい求人を1位に選ぶ割合は同じでした。",
+      "コードと報告書",
+    ],
     apps: [
       "アプリ",
       "アプリ",

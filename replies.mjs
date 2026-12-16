@@ -65,10 +65,16 @@ export const topics = {
     ["apps", "models", "tools"],
     { "All repositories": github + "?tab=repositories" },
   ],
+  ranking: [
+    "Job matching",
+    "I built a keyword model to rank job openings against a resume. We tested it against a neural model at Georgia Tech. Both picked the right job first equally often.",
+    ["mini", "leet", "resume"],
+    { "Project and report": github + "/job-matching" },
+  ],
   mini: [
     "MiniLang",
     "How much machinery does it take to tell which language a sentence is in? My team compared Naive Bayes, SVM, random forests and a transformer. The repo includes the benchmarks and a Python quickstart.",
-    ["insight", "crystal", "projects"],
+    ["ranking", "crystal", "projects"],
     { "MiniLang on GitHub": github + "/minilang" },
   ],
   jp: [
@@ -86,7 +92,7 @@ export const topics = {
   resume: [
     "Can I see your resume?",
     "Here’s the short version. I’m CTO and co-founder at Harumi and a 2026 Georgia Tech CS graduate. My one-page resume covers my work at Harumi, the SLB project, NOIC and four software projects.",
-    ["job", "school", "skills"],
+    ["job", "ranking", "leet"],
     { Coursework: course },
   ],
   school: [
@@ -145,6 +151,8 @@ export function match(input, prev) {
     .replace(/[\u0300-\u036f]/g, "")
     .normalize("NFC");
   for (const [id, re] of Object.entries({
+    ranking:
+      /job[ -]matching|job ranking|tf-?idf|sbert|vagas|求人|職種マッチング/,
     up: /upwards|habit|streak|diario|習慣|日記/,
     buzz: /buzzify|spotify|listening recap/,
     ease: /\bease\b|stretch|medita|alongamento|瞑想|ストレッチ/,
