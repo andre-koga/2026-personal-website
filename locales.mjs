@@ -4,15 +4,10 @@ const text = {
   title: ["Portfolio chat", "Portfólio", "ポートフォリオ"],
   reset: ["Restart", "Reiniciar", "リセット"],
   log: ["Conversation", "Conversa", "会話"],
-  event: [
-    "Koga joined the room · Automated replies",
-    "Koga · Chat automático",
-    "Kogaが入室しました · 自動返信",
-  ],
   history: [
-    "Text history sent to OpenAI",
-    "Histórico enviado à OpenAI",
-    "会話をOpenAIに送信します",
+    "Auto replies · Chat text may go to OpenAI",
+    "Chat automático · A OpenAI pode receber o texto",
+    "自動返信 · 会話のテキストをOpenAIに送る場合があります",
   ],
   hello: ["Hey, I’m Koga.", "Oi, sou o Koga.", "Kogaです。"],
   bio: [
@@ -36,19 +31,6 @@ const text = {
   typing: ["Koga is typing…", "Koga está digitando…", "Kogaが入力中…"],
   suggest: ["Suggested messages", "Sugestões", "質問の候補"],
   draw: ["Draw", "Desenhar", "お絵描き"],
-  enable: ["Try Luna", "Usar Luna", "Lunaを試す"],
-  on: ["Luna on", "Luna ativa", "Luna使用中"],
-  privacy: [
-    "Switching modes clears the chat. AI mode sends text to OpenAI.",
-    "Trocar de modo limpa a conversa. O modo IA envia texto à OpenAI.",
-    "モードを変更すると会話が消えます。AIモードではテキストをOpenAIに送信します。",
-  ],
-  confirm: [
-    "Start a new chat with GPT-6 Luna? Text goes to OpenAI. Drawings stay on this device.",
-    "Iniciar outra conversa com GPT-6 Luna? O texto será enviado à OpenAI. Os desenhos ficam neste dispositivo.",
-    "GPT-6 Lunaと新しい会話を始めますか？テキストはOpenAIに送信され、絵は端末に残ります。",
-  ],
-  local: ["Local chat only", "Conversa local", "ローカルのみ"],
   message: ["Message Koga", "Mensagem para Koga", "Kogaにメッセージ"],
   askHere: ["Ask me anything…", "Pergunte à vontade…", "質問をどうぞ…"],
   here: ["Draw here…", "Desenhe aqui…", "ここに描いてね…"],

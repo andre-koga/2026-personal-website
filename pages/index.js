@@ -161,15 +161,18 @@ export default function Page() {
     input = useRef(),
     historyRef = useRef([]);
   const [canUndo, setUndo] = useState(false);
-  const [available, enable] = useState(false),
-    [ai, toggle] = useState(false),
-    [failed, warn] = useState(false);
+  const [failed, warn] = useState(false);
+  const [intro, setIntro] = useState(0);
+  const [session, restart] = useState(0);
+  const greeting = intro < 2;
   useEffect(() => {
-    fetch("/api/chat")
-      .then((r) => r.json())
-      .then((v) => enable(v.enabled === true))
-      .catch(() => {});
-  }, []);
+    const first = setTimeout(() => setIntro(1), 800);
+    const second = setTimeout(() => setIntro(2), 2250);
+    return () => {
+      clearTimeout(first);
+      clearTimeout(second);
+    };
+  }, [session]);
   // Allocate one canvas sample per design pixel. Preserve an active sketch on resize.
   useEffect(() => {
     if (mode !== "Draw" || ink || canUndo) return;
@@ -179,7 +182,8 @@ export default function Page() {
       const unit = parseFloat(getComputedStyle(paper).getPropertyValue("--px"));
       const width = Math.floor(paper.clientWidth / unit);
       const height = Math.floor(paper.clientHeight / unit);
-      if (!width || !height || historyRef.current.length || last.current) return;
+      if (!width || !height || historyRef.current.length || last.current)
+        return;
       canvas.width = width;
       canvas.height = height;
       canvas.style.width = width * unit + "px";
@@ -197,7 +201,7 @@ export default function Page() {
   }, [messages, typing]);
   useEffect(() => () => timer.current?.abort(), []);
   async function send(key) {
-    if (typing) return;
+    if (typing || greeting) return;
     const body = key ? topics[key][0] : draft.trim(),
       image = !key && ink ? pad.current.toDataURL() : null;
     if (!body && !image) return;
@@ -216,7 +220,7 @@ export default function Page() {
     let reply = topics[id][1],
       generated = false;
     warn(false);
-    if (ai && body) {
+    if (id === "unknown" && body) {
       try {
         const history = [...messages, { body, mine: true }]
           .filter((m) => m.body)
@@ -246,6 +250,8 @@ export default function Page() {
   }
   function reset() {
     timer.current?.abort();
+    setIntro(0);
+    restart((n) => n + 1);
     set([]);
     warn(false);
     busy(false);
@@ -394,24 +400,30 @@ export default function Page() {
           <button onClick={reset}>{t.reset}</button>
         </div>
         <section ref={log} role="log" aria-label={t.log} tabIndex={0}>
-          <div className="event">
-            {ai ? "GPT-6 Luna · " + t.history : t.event}
-          </div>
-          <article className="welcome">
-            <strong>Koga</strong>
-            <div className="avatar">
-              <Portrait active={!messages.length} />
-            </div>
-            <div>
-              <b lang="ja">こんにちは！</b>
-              <h1>{t.hello}</h1>
-              {t.bio}
-            </div>
-          </article>
-          <article>
-            <strong>Koga</strong>
-            {t.ask} <Icon id="Spark" />
-          </article>
+          <div className="event">{t.history}</div>
+          {intro >= 1 && (
+            <article className="welcome">
+              <strong>Koga</strong>
+              <div className="avatar">
+                <Portrait
+                  active={!messages.length}
+                  speaking={greeting}
+                  cycles={4}
+                />
+              </div>
+              <div>
+                <b lang="ja">こんにちは！</b>
+                <h1>{t.hello}</h1>
+                {t.bio}
+              </div>
+            </article>
+          )}
+          {intro >= 2 && (
+            <article>
+              <strong>Koga</strong>
+              {t.ask} <Icon id="Spark" />
+            </article>
+          )}
           {messages.map(
             ({ body, image, imageWidth, mine, id, generated }, i) => (
               <article className={mine ? "mine" : "reply"} key={i}>
@@ -456,14 +468,14 @@ export default function Page() {
             ),
           )}
           {failed && <div className="event">{t.failure}</div>}
-          {typing && <div className="event">{t.typing}</div>}
+          {(typing || greeting) && <div className="event">{t.typing}</div>}
         </section>
         <nav aria-label={t.suggest}>
           {choices.map((key, i) => (
             <button
               key={key}
               aria-label={topics[key][0]}
-              disabled={typing}
+              disabled={typing || greeting}
               onClick={() => send(key)}
             >
               <Icon
@@ -506,23 +518,6 @@ export default function Page() {
                 )}
               </button>
             ))}
-            {available ? (
-              <button
-                className="aitoggle"
-                disabled={typing}
-                aria-pressed={ai}
-                title={t.privacy}
-                onClick={() => {
-                  if (!ai && !window.confirm(t.confirm)) return;
-                  reset();
-                  toggle(!ai);
-                }}
-              >
-                {ai ? t.on : t.enable}
-              </button>
-            ) : (
-              <span>{t.local}</span>
-            )}
           </div>
           <div className="compose">
             <div className="paper">
@@ -561,7 +556,7 @@ export default function Page() {
             </div>
             <div className="actions">
               <button
-                disabled={typing || (!draft.trim() && !ink)}
+                disabled={typing || greeting || (!draft.trim() && !ink)}
                 onClick={() => send()}
               >
                 {t.send}{" "}
