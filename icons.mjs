@@ -1,4 +1,4 @@
-// Shared 16 by 16 sprite source for the interface and comparison sheet.
+// Shared 12 by 12 sprite source for the interface and comparison sheet.
 export const palette = {
   k: "#30314c",
   w: "#fffdf6",
@@ -11,7 +11,7 @@ export const palette = {
 export const icons = {};
 let grid;
 function start(name) {
-  icons[name] = grid = Array.from({ length: 16 }, () => Array(16).fill(""));
+  icons[name] = grid = Array.from({ length: 12 }, () => Array(12).fill(""));
 }
 function rect(x, y, w, h, c = "k") {
   for (let j = y; j < y + h; j++)
@@ -29,111 +29,110 @@ function sprite(x, y, str) {
   );
 }
 start("Pencil");
-// Mirror across x + y = 15. Each diagonal slice has one material.
-for (let y = 1; y < 15; y++) {
-  for (let x = 1; x < 15; x++) {
-    const along = x - y;
-    const across = Math.abs(x + y - 15);
-    if (across > 3 || along > 10) continue;
-    let ink = "k";
-    if (across < 3 && x > 1 && y < 14 && along < 10) {
-      if (along >= 7) ink = "p";
-      else if (along >= 5) ink = "s";
-      else if (along >= -6) ink = "y";
-      else if (along >= -10) ink = "w";
-    }
-    grid[y][x] = ink;
+for (let y = 0; y < 12; y++)
+  for (let x = 0; x < 12; x++) {
+    const across = Math.abs(x + y - 11),
+      along = x - y;
+    if (across > 2 || along > 9) continue;
+    grid[y][x] =
+      across === 2 || along === 9 || x === 0 || y === 11
+        ? "k"
+        : along >= 6
+          ? "p"
+          : along >= 4
+            ? "s"
+            : along >= -5
+              ? "y"
+              : along >= -8
+                ? "w"
+                : "k";
   }
-}
 start("Brush");
 sprite(
-  1,
-  1,
-  "...........kk./..........kbbk/.........kbbbk/........kbbbk./.......kbbbk../......kwkbk.../.....kwwkk..../...kkkswk...../..kmmkkk....../.kwmmmk......./.kmmmmk......./.kmmmk......../kmmmk........./kkkk..........",
+  0,
+  0,
+  ".........kk./........kbbk/.......kbbk./......kbbk../.....kwbk.../....kwwk..../..kkksk...../.kwmmk....../.kmmmk....../.kmmk......./kmmk......../kkk.........",
 );
 start("Fill");
 sprite(
-  1,
-  1,
-  "....kk......../...k..k......./...k.kwk....../...kkwwwk...../...kwwswwk..../..kkwskswwk.../.kwkwwswwwkk../kwwwwwwwwkkwk./.kmmmmmmk..k../..kmmmmk...m../...kmmk...kmk./....kk...kmmmk/.........kmmmk/..........kkk.",
+  0,
+  0,
+  "...kk......./...k.k....../...kkwk...../...kwwwk..../..kkwwwwk.../.kwkwwwwwk../kwwwwwwwkkk./.kmmmmmk..k./..kmmmk...m./...kkk...kmk/.........kmk/..........k.",
 );
 start("Eraser");
 sprite(
+  0,
   1,
-  2,
-  ".......kk...../......kppk..../.....kppppk.../....kppppppk../...kpkppppppk./..kwwpkppppk../.kwwwwpkppk.../kwwwwwwpkk..../.kwwwwwkk...../..kwwwkk....../...kkkk......./........kkkkkk",
+  "......kk..../.....kppk.../....kppppk../...kkpppppk./..kwwkpppk../.kwwwwkpk.../kwwwwwwk..../.kwwwwk...../..kkkk....../.......kkkkk",
 );
 start("Home");
-for (let i = 0; i < 7; i++) {
-  rect(7 - i, 1 + i, 2 + i * 2, 1);
-  if (i) rect(8 - i, 1 + i, i * 2, 1, "w");
-}
-rect(2, 8, 12, 7);
-rect(3, 8, 10, 6, "w");
-rect(3, 13, 10, 1, "p");
-start("Projects");
-block(1, 4, 14, 10, "y");
-block(1, 2, 7, 5, "y");
-rect(2, 4, 5, 3, "y");
-rect(7, 3, 1, 1);
-rect(1, 6, 14, 1);
-rect(2, 7, 12, 1, "w");
-start("Resume");
-block(3, 1, 10, 14, "w");
-rect(10, 1, 3, 3, "");
-sprite(9, 1, "k.../kk../kbk./kkkk");
-rect(5, 6, 6, 1);
-rect(5, 8, 6, 1);
-rect(5, 10, 4, 1);
-rect(4, 13, 8, 1, "b");
-start("Contact");
-block(1, 3, 14, 10, "w");
 for (let i = 0; i < 6; i++) {
-  rect(2 + i, 4 + i, 1, 1);
-  rect(13 - i, 4 + i, 1, 1);
+  rect(5 - i, i, 2 + i * 2, 1);
+  if (i) rect(6 - i, i, i * 2, 1, "w");
 }
-rect(7, 8, 2, 2, "p");
+rect(1, 6, 10, 6);
+rect(2, 6, 8, 5, "w");
+rect(2, 10, 8, 1, "p");
+start("Projects");
+block(0, 3, 12, 8, "y");
+block(0, 1, 6, 5, "y");
+rect(1, 3, 4, 2, "y");
+rect(0, 5, 12, 1);
+rect(1, 6, 10, 1, "w");
+start("Resume");
+block(2, 0, 9, 12, "w");
+rect(8, 0, 3, 3, "");
+sprite(7, 0, "k.../kk../kbk./kkkk");
+rect(4, 5, 5, 1);
+rect(4, 7, 4, 1);
+rect(3, 10, 7, 1, "b");
+start("Contact");
+block(0, 2, 12, 8, "w");
+for (let i = 0; i < 5; i++) {
+  rect(1 + i, 3 + i, 1, 1);
+  rect(10 - i, 3 + i, 1, 1);
+}
+rect(5, 6, 2, 2, "p");
 start("Chat");
-block(1, 2, 14, 10, "w");
-rect(4, 11, 5, 1, "w");
-sprite(4, 11, "kwwwk/kwwk./kwk../kk...");
-for (let i of [4, 7, 10]) rect(i, 6, 2, 2, "k");
-rect(2, 3, 12, 1, "m");
+block(0, 1, 12, 8, "w");
+rect(1, 2, 10, 1, "m");
+sprite(3, 8, "kwwk/kwk./kk..");
+for (let x of [3, 5, 7]) rect(x, 5, 1, 1);
 start("Study");
-block(2, 1, 12, 14, "w");
-rect(3, 2, 10, 9, "b");
-rect(5, 2, 1, 9);
-rect(3, 11, 10, 1);
-rect(7, 4, 4, 2, "w");
+block(1, 0, 10, 12, "w");
+rect(2, 1, 8, 7, "b");
+rect(3, 1, 1, 7);
+rect(2, 8, 8, 1);
+rect(5, 3, 4, 1, "w");
 start("Work");
-block(5, 2, 6, 5, "");
-block(1, 5, 14, 9, "w");
-rect(2, 6, 12, 3, "y");
-rect(1, 9, 14, 1);
-block(6, 8, 4, 3, "w");
+block(3, 1, 6, 4, "");
+block(0, 4, 12, 7, "w");
+rect(1, 5, 10, 2, "y");
+rect(0, 7, 12, 1);
+block(4, 6, 4, 3, "w");
 start("Code");
-block(1, 2, 14, 12, "w");
-rect(2, 3, 12, 2, "m");
-rect(1, 5, 14, 1);
-sprite(4, 7, "..k..k../.k....k./k......k/.k....k./..k..k..");
+block(0, 1, 12, 10, "w");
+rect(1, 2, 10, 1, "m");
+rect(0, 3, 12, 1);
+sprite(2, 4, "..k..k../.k....k./k......k/.k....k./..k..k..");
 start("Spark");
 sprite(
-  1,
-  1,
-  "......kk....../......kk....../.....kyyk...../.....kyyk...../....kyyyyk..../..kkyyyyyykk../kkyyyyyyyyyykk/kkyyyyyyyyyykk/..kkyyyyyykk../....kyyyyk..../.....kyyk...../.....kyyk...../......kk....../......kk......",
+  0,
+  0,
+  ".....kk...../.....kk...../....kyyk..../....kyyk..../..kkyyyykk../kkyyyyyyyykk/kkyyyyyyyykk/..kkyyyykk../....kyyk..../....kyyk..../.....kk...../.....kk.....",
 );
 start("Undo");
 sprite(
+  0,
   1,
-  2,
-  "....k........./...kk........./..kmk........./.kmmkkkkkkk.../kmmmmmmmmmmk../.kmmkkkkkkmmk./..kmk.....kmmk/...kk.....kmmk/....k.....kmmk/.........kmmk./........kmmk../.......kkkk...",
+  "...k......../..kk......../.kmkkkkkkk../kmmmmmmmmmk./.kmkkkkkkkmk/..kk.....kmk/...k.....kmk/........kmk./.......kkk..",
 );
 start("Signal");
-for (let i = 0; i < 3; i++) block(1 + i * 5, 10 - i * 4, 4, 4 + i * 4, "m");
+for (let i = 0; i < 3; i++) block(i * 4, 8 - i * 4, 3, 3 + i * 4, "m");
 start("Battery");
-block(1, 4, 13, 8, "w");
-rect(14, 6, 1, 4);
-rect(3, 6, 9, 4, "m");
+block(0, 3, 11, 7, "w");
+rect(11, 5, 1, 3);
+rect(2, 5, 7, 3, "m");
 export function paths(name) {
   const result = {};
   icons[name].forEach((row, y) =>

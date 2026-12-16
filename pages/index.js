@@ -99,9 +99,9 @@ function Icon({ id }) {
     <svg
       aria-hidden="true"
       className="glyph"
-      width="32"
-      height="32"
-      viewBox="0 0 16 16"
+      width="24"
+      height="24"
+      viewBox="0 0 12 12"
       shapeRendering="crispEdges"
     >
       {paths(id).map(({ d, fill }) => (
@@ -111,7 +111,8 @@ function Icon({ id }) {
   );
 }
 import Skyline from "../Skyline";
-import { topics, match } from "../replies.mjs";
+import { locale } from "../locales.mjs";
+import { match } from "../replies.mjs";
 const shortLabels = {
   projects: "Work",
   resume: "Resume",
@@ -127,6 +128,24 @@ const shortLabels = {
 };
 const initial = ["projects", "resume", "contact"];
 export default function Page() {
+  const [lang, setLang] = useState("en");
+  const { ui: t, topics, short } = locale(lang);
+  const [night, setNight] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("koga-lang");
+      if (["en", "pt", "ja"].includes(saved)) setLang(saved);
+    } catch {}
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  }, [lang]);
+  function selectLanguage(value) {
+    setLang(value);
+    try {
+      localStorage.setItem("koga-lang", value);
+    } catch {}
+  }
   const [messages, set] = useState([]),
     [draft, edit] = useState(""),
     [typing, busy] = useState(false),
@@ -198,7 +217,8 @@ export default function Page() {
     }
     const controller = new AbortController();
     timer.current = controller;
-    let reply = topics[id][1];
+    let reply = topics[id][1],
+      generated = false;
     warn(false);
     if (ai && body) {
       try {
@@ -209,7 +229,7 @@ export default function Page() {
         const result = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ turns: history }),
+          body: JSON.stringify({ turns: history, lang }),
           signal: AbortSignal.any([
             controller.signal,
             AbortSignal.timeout(21000),
@@ -219,12 +239,13 @@ export default function Page() {
         const response = await result.json();
         if (!response.body) throw Error();
         reply = response.body;
+        generated = true;
       } catch {
         if (!controller.signal.aborted) warn(true);
       }
     } else await new Promise((done) => setTimeout(done, 520));
     if (controller.signal.aborted) return;
-    set((m) => [...m, { id, body: reply }]);
+    set((m) => [...m, { id, body: reply, generated }]);
     busy(false);
   }
   function reset() {
@@ -237,7 +258,13 @@ export default function Page() {
     change("ABC");
   }
   useEffect(() => {
-    const tick = () => C(new Date().toTimeString().slice(0, 5));
+    const tick = () => {
+      const now = new Date();
+      C(now.toTimeString().slice(0, 5));
+      const dark = now.getHours() < 6 || now.getHours() >= 18;
+      setNight(dark);
+      document.documentElement.dataset.theme = dark ? "night" : "day";
+    };
     tick();
     let timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
@@ -335,15 +362,31 @@ export default function Page() {
           crossOrigin="anonymous"
         />
         <title>Koga | KogaChat</title>
-        <meta
-          name="description"
-          content="Koga’s computer science portfolio, projects and resume."
-        />
+        <meta name="description" content={t.description} />
       </Head>
-      <Skyline />
+      <Skyline night={night} />
       <main className={mode === "Draw" ? "drawing" : ""}>
         <header>
           <Icon id="Chat" /> KogaChat <small>コガチャット</small>
+          <div className="languages" role="group" aria-label={t.language}>
+            {[
+              ["en", "EN", "English"],
+              ["pt", "PT", "Português"],
+              ["ja", "日本語", "日本語"],
+            ].map(([code, label, title]) => (
+              <button
+                type="button"
+                key={code}
+                lang={code}
+                title={title}
+                aria-label={title}
+                aria-pressed={code === lang}
+                onClick={() => selectLanguage(code)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <aside>
             {time}
             <Icon id="Signal" />
@@ -351,14 +394,12 @@ export default function Page() {
           </aside>
         </header>
         <div className="room">
-          <b>Room A</b> <span className="room-label">Portfolio chat</span>{" "}
-          <button onClick={reset}>Restart</button>
+          <b>{t.room}</b> <span className="room-label">{t.title}</span>{" "}
+          <button onClick={reset}>{t.reset}</button>
         </div>
-        <section ref={log} role="log" aria-label="Conversation" tabIndex={0}>
+        <section ref={log} role="log" aria-label={t.log} tabIndex={0}>
           <div className="event">
-            {ai
-              ? "GPT-6 Luna · Text history sent to OpenAI"
-              : "Koga joined the room · Automated replies"}
+            {ai ? "GPT-6 Luna · " + t.history : t.event}
           </div>
           <article className="welcome">
             <strong>Koga</strong>
@@ -366,63 +407,62 @@ export default function Page() {
               <Portrait active={!messages.length} />
             </div>
             <div>
-              <b>こんにちは！</b>
-              <h1>Hey, I’m Koga.</h1>Georgia Tech CS grad and Harumi co-founder.
+              <b lang="ja">こんにちは！</b>
+              <h1>{t.hello}</h1>
+              {t.bio}
             </div>
           </article>
           <article>
-            <strong>Koga</strong>Ask me a question or send me a doodle.{" "}
-            <Icon id="Spark" />
+            <strong>Koga</strong>
+            {t.ask} <Icon id="Spark" />
           </article>
-          {messages.map(({ body, image, imageWidth, mine, id }, i) => (
-            <article className={mine ? "mine" : "reply"} key={i}>
-              <strong>{mine ? "You" : "Koga"}</strong>
-              {!mine && (
-                <div className="avatar reply-face">
-                  <Portrait
-                    active={i === messages.length - 1}
-                    speaking={i === messages.length - 1}
-                    cycles={Math.min(
-                      8,
-                      Math.max(3, Math.ceil(body.length / 32)),
-                    )}
-                  />
+          {messages.map(
+            ({ body, image, imageWidth, mine, id, generated }, i) => (
+              <article className={mine ? "mine" : "reply"} key={i}>
+                <strong>{mine ? t.you : "Koga"}</strong>
+                {!mine && (
+                  <div className="avatar reply-face">
+                    <Portrait
+                      active={i === messages.length - 1}
+                      speaking={i === messages.length - 1}
+                      cycles={Math.min(
+                        8,
+                        Math.max(3, Math.ceil(body.length / 32)),
+                      )}
+                    />
+                  </div>
+                )}
+                <div className="message-text">
+                  {mine || generated ? body : topics[id][1]}
+                  {image && (
+                    <img
+                      style={{ width: "calc(" + imageWidth + " * var(--px))" }}
+                      alt={t.image}
+                      src={image}
+                    />
+                  )}
+                  {topics[id]?.[3] && <br />}
+                  {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      key={url}
+                      href={url}
+                    >
+                      {label}
+                    </a>
+                  ))}
+                  {id === "resume" && (
+                    <button onClick={() => window.print()}>{t.print}</button>
+                  )}
                 </div>
-              )}
-              <div className="message-text">
-                {body}
-                {image && (
-                  <img
-                    style={{ width: "calc(" + imageWidth + " * var(--px))" }}
-                    alt="Your drawing"
-                    src={image}
-                  />
-                )}
-                {topics[id]?.[3] && <br />}
-                {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    key={url}
-                    href={url}
-                  >
-                    {label}
-                  </a>
-                ))}
-                {id === "resume" && (
-                  <button onClick={() => window.print()}>
-                    Print / Save PDF
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-          {failed && (
-            <div className="event">Luna unavailable · Used a saved reply</div>
+              </article>
+            ),
           )}
-          {typing && <div className="event">Koga is typing...</div>}
+          {failed && <div className="event">{t.failure}</div>}
+          {typing && <div className="event">{t.typing}</div>}
         </section>
-        <nav aria-label="Suggested messages">
+        <nav aria-label={t.suggest}>
           {choices.map((key, i) => (
             <button
               key={key}
@@ -447,7 +487,7 @@ export default function Page() {
                 }
               />
               <span className="full">{topics[key][0]}</span>
-              <span className="compact">{shortLabels[key]}</span>
+              <span className="compact">{short[key] || shortLabels[key]}</span>
             </button>
           ))}
         </nav>
@@ -456,14 +496,14 @@ export default function Page() {
             {["ABC", "123", "Draw"].map((k) => (
               <button
                 key={k}
-                aria-label={k}
+                aria-label={k === "Draw" ? t.draw : k}
                 aria-pressed={mode === k}
                 onClick={() => change(k)}
               >
                 {k === "Draw" ? (
                   <>
                     <Icon id="Pencil" />
-                    <span className="draw-label">Draw</span>
+                    <span className="draw-label">{t.draw}</span>
                   </>
                 ) : (
                   k
@@ -475,23 +515,17 @@ export default function Page() {
                 className="aitoggle"
                 disabled={typing}
                 aria-pressed={ai}
-                title="Changing modes clears the chat. AI mode sends text to OpenAI."
+                title={t.privacy}
                 onClick={() => {
-                  if (
-                    !ai &&
-                    !window.confirm(
-                      "Start a new chat with GPT-6 Luna? Chat text will be sent to OpenAI. Drawings stay on this device.",
-                    )
-                  )
-                    return;
+                  if (!ai && !window.confirm(t.confirm)) return;
                   reset();
                   toggle(!ai);
                 }}
               >
-                {ai ? "Luna on" : "Try Luna"}
+                {ai ? t.on : t.enable}
               </button>
             ) : (
-              <span>Local chat only</span>
+              <span>{t.local}</span>
             )}
           </div>
           <div className="compose">
@@ -499,16 +533,16 @@ export default function Page() {
               <textarea
                 ref={input}
                 hidden={mode === "Draw"}
-                aria-label="Message Koga"
+                aria-label={t.message}
                 maxLength={280}
                 value={draft}
-                placeholder="Ask me anything…"
+                placeholder={t.askHere}
                 onChange={(e) => edit(e.target.value)}
                 onKeyDown={(e) => {
                   if (
                     e.key === "Enter" &&
-                    !e.shiftKey &&
-                    !e.nativeEvent.isComposing
+                    !e.nativeEvent.isComposing &&
+                    !e.shiftKey
                   ) {
                     e.preventDefault();
                     send();
@@ -521,20 +555,20 @@ export default function Page() {
                 height="144"
                 onLostPointerCapture={finish}
                 hidden={mode !== "Draw"}
-                aria-label="Draw here"
+                aria-label={t.here}
                 onPointerDown={(e) => draw(e, true)}
                 onPointerMove={(e) => draw(e, false)}
               />
-              {mode === "Draw" && !ink && <em>Draw here…</em>}
-              {ink && mode !== "Draw" && <small>Drawing attached</small>}
-              {draft && mode === "Draw" && <small>Text attached</small>}
+              {mode === "Draw" && !ink && <em>{t.here}</em>}
+              {ink && mode !== "Draw" && <small>{t.attached}</small>}
+              {draft && mode === "Draw" && <small>{t.caption}</small>}
             </div>
             <div className="actions">
               <button
                 disabled={typing || (!draft.trim() && !ink)}
                 onClick={() => send()}
               >
-                Send
+                {t.send}{" "}
               </button>
               <button
                 onClick={() => {
@@ -542,7 +576,7 @@ export default function Page() {
                   if (mode !== "Draw" || ink) clear(mode === "Draw");
                 }}
               >
-                Clear
+                {t.clear}{" "}
               </button>
             </div>
           </div>
@@ -551,8 +585,8 @@ export default function Page() {
               {["Pencil", "Brush", "Fill", "Eraser"].map((id) => (
                 <button
                   key={id}
-                  title={id}
-                  aria-label={id}
+                  title={t[id]}
+                  aria-label={t[id]}
                   aria-pressed={tool === id}
                   onClick={() => P(id)}
                 >
@@ -560,8 +594,8 @@ export default function Page() {
                 </button>
               ))}
               <button
-                title="Undo"
-                aria-label="Undo"
+                title={t.Undo}
+                aria-label={t.Undo}
                 disabled={!canUndo}
                 onClick={restore}
               >
@@ -571,7 +605,7 @@ export default function Page() {
                 (c) => (
                   <button
                     key={c}
-                    aria-label={"Ink " + c}
+                    aria-label={t.ink + " " + c}
                     aria-pressed={color === c}
                     onClick={() => {
                       tint(c);
@@ -595,7 +629,7 @@ export default function Page() {
                       key={k}
                       onClick={() => edit((d) => (d + k).slice(0, 280))}
                     >
-                      {k}
+                      {t[k] || k}
                     </button>
                   ))}
                 </div>
@@ -612,7 +646,7 @@ export default function Page() {
                       )
                     }
                   >
-                    {k}
+                    {t[k] || k}
                   </button>
                 ))}
               </div>
@@ -622,9 +656,9 @@ export default function Page() {
       </main>
       <div className="print">
         <h1>Koga</h1>github.com/andre-koga
-        <h2>Experience & education</h2>
+        <h2>{t.experience}</h2>
         {topics.resume[1]}
-        <h2>Selected projects</h2>
+        <h2>{t.selected}</h2>
         {["mini", "jp", "leet"].map((k) => (
           <div key={k}>
             <h3>{topics[k][0]}</h3>

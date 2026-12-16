@@ -1,9 +1,12 @@
 import { useEffect, useRef } from "react";
-export default function Skyline() {
+export default function Skyline({ night }) {
   const ref = useRef();
   useEffect(() => {
     const canvas = ref.current;
+    let timer;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function paint() {
+      clearInterval(timer);
       const unit = parseFloat(
         getComputedStyle(canvas).getPropertyValue("--px"),
       );
@@ -16,7 +19,7 @@ export default function Skyline() {
       const rand = (n) =>
         Math.floor(((seed = (seed * 16807) % 2147483647) / 2147483647) * n);
       function box(x, y, a, b, c) {
-        g.fillStyle = c;
+        g.fillStyle = night ? nightColors[c] || c : c;
         g.fillRect(Math.floor(x), Math.floor(y), Math.round(a), Math.round(b));
       }
       function disc(x, y, r, c) {
@@ -27,25 +30,62 @@ export default function Skyline() {
       }
       const dark = "#303653",
         cream = "#fff6d8";
-      const sky = [
-        "#6093df",
-        "#71a8ed",
-        "#87bcf3",
-        "#9dcff8",
-        "#addff9",
-        "#c1edf6",
-        "#d5eff1",
-        "#ffe5cc",
-        "#ffcaad",
-        "#ffb196",
-      ];
+      const nightColors = {
+        "#b0cdee": "#383863",
+        "#fff3ed": "#505487",
+        "#fffbef": "#66639a",
+        "#c2daf6": "#444877",
+        "#ffffff90": "#a3b0ff40",
+        "#8586bf": "#373762",
+        "#9197cc": "#373563",
+        "#626fa8": "#26294c",
+        "#39476e": "#191e3e",
+        "#303653": "#111227",
+        "#ffcaad": "#9b76a6",
+        "#d6ecff65": "#515688",
+        "#ffdb93": "#ffd884",
+        "#98528a": "#392a57",
+        "#eb82a6": "#834982",
+        "#ffb7c7": "#b96698",
+        "#fff6d8": "#b3b5df",
+      };
+      const sky = night
+        ? [
+            "#121633",
+            "#171d44",
+            "#202855",
+            "#283668",
+            "#364078",
+            "#504888",
+            "#72538d",
+            "#945c8b",
+            "#b7628d",
+            "#e4848b",
+          ]
+        : [
+            "#6093df",
+            "#71a8ed",
+            "#87bcf3",
+            "#9dcff8",
+            "#addff9",
+            "#c1edf6",
+            "#d5eff1",
+            "#ffe5cc",
+            "#ffcaad",
+            "#ffb196",
+          ];
       sky.forEach((c, i) => {
         let y = Math.floor(i * h * 0.073);
         box(0, y, w, h, c);
         for (let x = i % 2; x < w; x += 2) box(x, y - 1, 1, 1, c);
       });
-      disc(w * 0.89, h * 0.23, 32, "#ff997f");
-      disc(w * 0.89, h * 0.23, 29, "#ffcc91");
+      if (night) {
+        disc(w * 0.89, h * 0.23, 26, "#fff0bd");
+        disc(w * 0.89 + 10, h * 0.23 - 6, 23, sky[3]);
+      } else {
+        disc(w * 0.89, h * 0.23, 32, "#ff997f");
+        disc(w * 0.89, h * 0.23, 29, "#ffcc91");
+      }
       function cloud(x, y, n) {
         for (let j = 0; j < n; j++) {
           let r = 6 + rand(16);
@@ -70,8 +110,14 @@ export default function Skyline() {
         let d = Math.abs(x - w * 0.105),
           y = Math.floor(h * 0.42 + Math.max(0, d - 10) * 0.81);
         box(x, y, 1, h, "#8586bf");
-        if (d < 314 + rand(20))
-          box(x, y, 1, Math.max(0, 28 - d * 0.65 + rand(12)), cream);
+        if (d < 46)
+          box(
+            x,
+            y,
+            1,
+            Math.max(0, 26 - d * 0.58 + 4 * Math.sin(x * 0.31) + rand(3)),
+            cream,
+          );
       }
       for (let j = 0; j < 3; j++) {
         for (let x = -5; x < w;) {
@@ -130,16 +176,56 @@ export default function Skyline() {
           disc(x - 1, y - 6, 6, "#ffb7c7");
           box(x, y - 5, 2, 1, cream);
         }
-      for (let i = 0; i < 80; i++) {
-        let x = rand(w),
-          y = rand(h);
-        box(x, y, 2, 1, "#ffafc9");
-        box(x + 1, y - 1, 2, 1, "#ffe1e7");
+      const still = document.createElement("canvas");
+      still.width = w;
+      still.height = h;
+      still.getContext("2d").drawImage(canvas, 0, 0);
+      const particles = Array.from({ length: night ? 96 : 56 }, () => ({
+        x: rand(w),
+        y: rand(night ? h * 0.46 : h),
+        speed: 6 + rand(10),
+        phase: rand(70),
+      }));
+      function animate() {
+        if (document.hidden) return;
+        const t = motion.matches ? 0 : performance.now() / 1000;
+        g.drawImage(still, 0, 0);
+        for (const { x, y, speed, phase } of particles) {
+          if (night) {
+            const power = Math.sin((t * speed) / 7 + phase);
+            box(x, y, 1, 1, power > 0 ? "#ffedb5" : "#988cc5");
+            if (power > 0.88) {
+              box(x - 1, y, 3, 1, "#ffe9bd");
+              box(x, y - 1, 1, 3, "#fff7d5");
+            }
+          } else {
+            const px = (x + t * 4 + 12 * Math.sin(t * 0.86 + phase) + w) % w,
+              py = (y + t * speed) % h;
+            box(px, py, 2, 1, "#ff98b5");
+            box(
+              px + Math.round(Math.cos(t * 2 + phase)),
+              py - 1,
+              2,
+              1,
+              "#ffe1e7",
+            );
+          }
+        }
       }
+      animate();
+      if (!motion.matches && !document.hidden)
+        timer = setInterval(animate, 100);
     }
     paint();
     window.addEventListener("resize", paint);
-    return () => window.removeEventListener("resize", paint);
-  }, []);
+    motion.addEventListener("change", paint);
+    document.addEventListener("visibilitychange", paint);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("resize", paint);
+      motion.removeEventListener("change", paint);
+      document.removeEventListener("visibilitychange", paint);
+    };
+  }, [night]);
   return <canvas aria-hidden="true" className="sky" ref={ref} />;
 }

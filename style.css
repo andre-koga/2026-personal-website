@@ -1,4 +1,4 @@
-/* A single design pixel. Koga Mono is 11 cells tall, icons 16, portraits 23. */
+/* A single design pixel. Koga Mono is 11 cells tall, icons 12, portraits 23. */
 @font-face {
   font-family: "Koga Mono";
   src: url(/koga-mono.woff) format("woff");
@@ -17,7 +17,8 @@
   );
   color: var(--edge);
   font:
-    calc(11 * var(--px))/var(--line) "Koga Mono",
+    calc(11 * var(--px))/var(--line) "Koga JP",
+    "Koga Mono",
     monospace;
   font-synthesis: none;
 }
@@ -67,35 +68,69 @@ main {
   margin: 8px 0;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-  background: #e0dcf6;
-  border: var(--px) solid var(--edge);
+  position: relative;
+  isolation: isolate;
+  border: 2px solid transparent;
   padding: 12px 14px 16px;
-  box-shadow:
-    inset 4px 4px #fff,
-    inset -4px -4px #988fbd,
-    0 4px var(--edge);
+  filter: drop-shadow(0 4px 0 #24243c55);
+}
+main::before,
+main::after,
+article::before,
+article::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  --cut: 8px;
+  --step: 4px;
   clip-path: polygon(
-    0 12px,
-    6px 12px,
-    6px 6px,
-    12px 6px,
-    12px 0,
-    calc(100% - 12px) 0,
-    calc(100% - 12px) 6px,
-    calc(100% - 6px) 6px,
-    calc(100% - 6px) 12px,
-    100% 12px,
-    100% calc(100% - 12px),
-    calc(100% - 6px) calc(100% - 12px),
-    calc(100% - 6px) calc(100% - 6px),
-    calc(100% - 12px) calc(100% - 6px),
-    calc(100% - 12px) 100%,
-    12px 100%,
-    12px calc(100% - 6px),
-    6px calc(100% - 6px),
-    6px calc(100% - 12px),
-    0 calc(100% - 12px)
+    0 var(--cut),
+    var(--step) var(--cut),
+    var(--step) var(--step),
+    var(--cut) var(--step),
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    calc(100% - var(--cut)) var(--step),
+    calc(100% - var(--step)) var(--step),
+    calc(100% - var(--step)) var(--cut),
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--step)) calc(100% - var(--cut)),
+    calc(100% - var(--step)) calc(100% - var(--step)),
+    calc(100% - var(--cut)) calc(100% - var(--step)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    var(--cut) calc(100% - var(--step)),
+    var(--step) calc(100% - var(--step)),
+    var(--step) calc(100% - var(--cut)),
+    0 calc(100% - var(--cut))
   );
+}
+main::before,
+article::before {
+  inset: -2px;
+  background: var(--edge);
+  z-index: -2;
+}
+main::after,
+article::after {
+  inset: 0;
+  z-index: -1;
+}
+main::after {
+  background: #e0dcf6;
+  box-shadow:
+    inset 2px 2px #fff,
+    inset -2px -4px #988fbd;
+}
+article::before,
+article::after {
+  --cut: 4px;
+  --step: 2px;
+}
+article::after {
+  background: var(--ruled);
+  background-position: 0 18px;
 }
 header,
 aside,
@@ -130,8 +165,8 @@ aside {
   gap: 6px;
 }
 .glyph {
-  width: var(--square);
-  height: var(--square);
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
   flex: none;
   vertical-align: middle;
 }
@@ -208,16 +243,9 @@ article {
   min-width: 100px;
   margin: 22px 0 0;
   padding: 18px 12px 8px;
-  background: var(--ruled);
-  background-position: 0 18px;
+  isolation: isolate;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-  box-shadow:
-    0 -2px var(--edge),
-    0 2px var(--edge),
-    -2px 0 var(--edge),
-    2px 0 var(--edge),
-    0 4px #aaabc9;
 }
 strong {
   position: absolute;
@@ -668,5 +696,165 @@ article img {
   h2,
   h3 {
     margin: 12px 0;
+  }
+}
+
+@font-face {
+  font-family: "Koga JP";
+  src: url(/koga-mono.woff) format("woff");
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF01-FF60;
+  size-adjust: 73%;
+  font-display: swap;
+}
+:lang(ja) {
+  font-size: 16px;
+  font-family:
+    "Koga Mono", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+:lang(ja) .glyph {
+  font-size: inherit;
+}
+header small {
+  font-size: 16px;
+  font-family: "Koga Mono", monospace;
+}
+header {
+  min-height: 44px;
+}
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  background: #23223f;
+  padding: 2px;
+}
+.languages button {
+  padding: 2px 8px;
+  background: transparent;
+  color: #efefff;
+  box-shadow: none;
+  line-height: 22px;
+}
+.languages button[aria-pressed="true"],
+.languages button:hover:enabled {
+  color: #25263c;
+  background: #9be7d6;
+}
+@media (max-width: 640px) {
+  header aside {
+    display: none;
+  }
+  .languages button {
+    padding-inline: 5px;
+  }
+  header {
+    gap: 4px;
+  }
+}
+@media (max-width: 390px) {
+  header > .glyph {
+    display: none;
+  }
+  .languages button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 760px) {
+  :lang(pt) .actions {
+    width: 84px;
+  }
+  :lang(pt) .keys > div:last-child button:last-child {
+    min-width: 54px;
+  }
+  .modes .draw-label {
+    display: none;
+  }
+  .compact {
+    overflow-wrap: anywhere;
+  }
+}
+@media screen {
+  :root[data-theme="night"] {
+    --edge: #101325;
+    --shade: #171932;
+    --ruled: repeating-linear-gradient(#292f4a 0 24px, #38405e 24px 26px);
+    color: #eeeefa;
+    background: #181e3e;
+  }
+  [data-theme="night"] body {
+    background: transparent;
+  }
+  [data-theme="night"] main::after {
+    background: #494b71;
+    box-shadow:
+      inset 2px 2px #7379a6,
+      inset -2px -4px #272c49;
+  }
+  [data-theme="night"] header {
+    background: #222540;
+  }
+  [data-theme="night"] .room {
+    background: #306366;
+    border-color: var(--edge);
+    box-shadow:
+      inset 0 2px #498483,
+      inset 0 -2px #183e4c;
+  }
+  [data-theme="night"] section {
+    background-color: #1d223a;
+    background-image:
+      linear-gradient(90deg, #262b46 2px, transparent 2px),
+      linear-gradient(#262b46 2px, transparent 2px);
+    border-color: var(--edge);
+    box-shadow: inset 2px 2px #171b31;
+  }
+  [data-theme="night"] .event {
+    color: #c9c9e7;
+  }
+  [data-theme="night"] strong,
+  [data-theme="night"] .avatar,
+  [data-theme="night"] .paper small {
+    color: #22263f;
+  }
+  [data-theme="night"] .welcome b,
+  [data-theme="night"] article a {
+    color: #94ebdb;
+  }
+  [data-theme="night"] .console {
+    background: #393e5a;
+    box-shadow:
+      inset 2px 2px #282e49,
+      inset -2px -2px #565976;
+  }
+  [data-theme="night"] button {
+    background: #555c80;
+    box-shadow:
+      inset 2px 2px #787fa1,
+      inset -2px -2px #363952,
+      0 0 0 2px var(--edge),
+      0 4px var(--edge);
+  }
+  [data-theme="night"] .languages button {
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-theme="night"] nav button {
+    background: #654d68;
+  }
+  [data-theme="night"] button[aria-pressed="true"],
+  [data-theme="night"] .actions button:first-child {
+    background: #70d9c1;
+    color: #171931;
+  }
+  [data-theme="night"] .keys > div:last-child button:last-child {
+    background: #974f60;
+  }
+  [data-theme="night"] button:enabled:hover {
+    background: #ffdc8b;
+    color: #171931;
+  }
+  [data-theme="night"] textarea::placeholder {
+    color: #bdbfd9;
   }
 }

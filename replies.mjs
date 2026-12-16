@@ -84,7 +84,31 @@ export function match(input, prev) {
   let q = input
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+  if (
+    ["mini", "jp", "leet"].includes(prev) &&
+    /^(mais|codigo|link|detalhes|もっと|詳しく|コード)/.test(q)
+  )
+    return prev;
+  if (prev === "projects") {
+    if (/primeir|一つ目/.test(q)) return "mini";
+    if (/segund|二つ目/.test(q)) return "jp";
+    if (/terceir|三つ目/.test(q)) return "leet";
+  }
+  for (const [id, re] of Object.entries({
+    resume: /curriculo|履歴書/,
+    contact: /contato|falar com|連絡|メール/,
+    jp: /japones|日本語|動詞形/,
+    mini: /aprendizado|機械学習|言語判別/,
+    school: /estud|faculdade|formacao|学校|学歴|大学|勉強/,
+    job: /trabalh|empresa|cargo|仕事|職歴|会社/,
+    skills: /tecnologia|linguagen|ferramenta|技術|言語/,
+    why: /por que|jogos|interess|趣味|ゲーム|なぜ|興味/,
+    projects: /projeto|criou|codigo|desenvolv|作品|作った|プロジェクト|開発/,
+    thanks: /obrigad|valeu|ありがとう/,
+    about: /quem|sobre voce|nome|こんにちは|自己紹介|名前|誰|はじめまして/,
+  }))
+    if (re.test(q)) return id;
   if (
     /\b(link|repo|source|code|demo|more|details|it|that)\b/.test(q) &&
     ["mini", "leet", "jp"].includes(prev) &&
