@@ -982,3 +982,97 @@ nav button {
     gap: 4px;
   }
 }
+.glyph,
+nav .glyph {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+header .glyph {
+  filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff)
+    drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff);
+}
+.drawing .compose {
+  align-items: stretch;
+}
+.drawing .paper {
+  aspect-ratio: 320/144;
+  align-self: center;
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, #dfe7f2 1px, transparent 1px),
+    linear-gradient(#dfe7f2 1px, transparent 1px);
+  background-size: 5% 11.111%;
+  box-sizing: content-box;
+}
+.drawing .paper canvas,
+article img {
+  image-rendering: pixelated;
+}
+.drawing .actions {
+  align-content: end;
+}
+.drawing .actions button {
+  height: 50px;
+}
+.drawing .brushes {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 10px;
+  padding: 2px 1px;
+}
+.drawing .brushes button {
+  width: 100%;
+  height: 44px;
+}
+.drawing .brushes .glyph {
+  width: 32px;
+  height: 32px;
+}
+.brushes button:disabled {
+  opacity: 0.48;
+}
+.brushes i {
+  border: 2px solid #30314c;
+}
+.brushes button[aria-pressed="true"] i {
+  outline: 2px solid white;
+}
+.drawing section {
+  height: clamp(164px, calc(100dvh - 635px), 360px);
+}
+article.mine:has(img) {
+  width: 90%;
+}
+article img {
+  width: 100%;
+  background: white;
+}
+@media (max-width: 700px) {
+  .drawing .compose {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawing .actions {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+  }
+  .drawing .actions button {
+    height: 36px;
+    flex: 1;
+  }
+  .drawing .brushes {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .drawing section {
+    height: clamp(170px, calc(100dvh - 570px), 340px);
+  }
+  .glyph,
+  nav .glyph {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media(max-width:700px){.drawing .paper{width:calc(100% - 4px)}}

@@ -66,7 +66,7 @@ export const topics = {
   ],
   draw: [
     "",
-    "A doodle! Here’s a little pixel friend in return.",
+    "Thanks for the doodle! Want to try another color or ask me about my projects?",
     ["why", "projects", "about"],
   ],
   thanks: [

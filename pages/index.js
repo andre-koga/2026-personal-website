@@ -24,51 +24,6 @@ const sprites = {
     koookooooookoook
     koookyyyyyykoook
     kkkkkkkkkkkkkkkk`,
-  home: "....##..../...#..#.../..#....#../.#......#./#........#/.#......#./.#.####.#./.#.#..#.#./.#.#..#.#./.###..###."
-    .replaceAll("/", "\n")
-    .replaceAll(".", " "),
-  folder:
-    "........../.###....../#...#####./#........#/##########/#........#/#........#/#........#/.########./.........."
-      .replaceAll("/", "\n")
-      .replaceAll(".", " "),
-  paper:
-    ".######.../.#....##../.#....#.#./.#....###./.#......#./.#.####.#./.#......#./.#.###..#./.#......#./.########."
-      .replaceAll("/", "\n")
-      .replaceAll(".", " "),
-  mail: "........../##########/##......##/#.#....#.#/#..#..#..#/#...##...#/#........#/#........#/##########/.........."
-    .replaceAll("/", "\n")
-    .replaceAll(".", " "),
-  cat: "#........#/##......##/#.######.#/#........#/#..#..#..#/#........#/##..##..##/.#......#./..######../.........."
-    .replaceAll("/", "\n")
-    .replaceAll(".", " "),
-  heart:
-    "........../.###..###./#...##...#/#........#/#........#/.#......#./..#....#../...#..#.../....##..../.........."
-      .replaceAll("/", "\n")
-      .replaceAll(".", " "),
-  pen: ".......#../......#.#./.....#...#/....#.#.#./...#...#../..#...#.../.#...#..../.##.#...../#..#....../###......."
-    .replaceAll("/", "\n")
-    .replaceAll(".", " "),
-  erase:
-    "......#.../.....#.#../....#...#./...#.....#/..#.#...#./.#...#.#../#.....#.../.#...#..../..#.#...../...#######"
-      .replaceAll("/", "\n")
-      .replaceAll(".", " "),
-  chat: ".######.../#......#../#.......#./#.#.#.#.#./#.......#./#.......#./.##..###../..#.#...../..##....../.........."
-    .replaceAll("/", "\n")
-    .replaceAll(".", " "),
-  signal:
-    "........../........##/........##/.....##.##/.....##.##/..##.##.##/..##.##.##/..##.##.##/..##.##.##/.........."
-      .replaceAll("/", "\n")
-      .replaceAll(".", " "),
-  battery:
-    "........../........../#########./#.......#./#.#####.##/#.#####.##/#.......#./#########./........../.........."
-      .replaceAll("/", "\n")
-      .replaceAll(".", " "),
-  code: "........../.....#..../.....#..../..#..#.#../.#..#...#./#...#....#/.#..#...#./..##...#../...#....../.........."
-    .replaceAll("/", "\n")
-    .replaceAll(".", " "),
-  case: "...####.../...#..#.../##########/#........#/#........#/##########/#...##...#/#........#/#........#/##########"
-    .replaceAll("/", "\n")
-    .replaceAll(".", " "),
 };
 // Combine adjacent sprite pixels by ink so a portrait only needs a few SVG paths.
 function spritePaths(rows, start = 0) {
@@ -137,16 +92,21 @@ function Portrait({ active = true, speaking = false, cycles = 4 }) {
     </svg>
   );
 }
+import { paths } from "../icons.mjs";
+import { stroke, flood } from "../drawing.mjs";
 function Icon({ id }) {
   return (
     <svg
       aria-hidden="true"
       className="glyph"
-      width="20"
-      viewBox="0 0 10 10"
+      width="24"
+      height="24"
+      viewBox="0 0 16 16"
       shapeRendering="crispEdges"
     >
-      <path fill="currentColor" d={spritePaths(sprites[id].split("\n"))["#"]} />
+      {paths(id).map(({ d, fill }) => (
+        <path key={fill} fill={fill} d={d} />
+      ))}
     </svg>
   );
 }
@@ -158,7 +118,7 @@ export default function Page() {
     [draft, edit] = useState(""),
     [typing, busy] = useState(false),
     [mode, change] = useState("ABC"),
-    [tool, P] = useState("pen"),
+    [tool, P] = useState("Pencil"),
     [ink, I] = useState(false),
     [time, C] = useState(""),
     [color, tint] = useState("#263447");
@@ -167,7 +127,8 @@ export default function Page() {
     log = useRef(),
     timer = useRef(),
     input = useRef(),
-    stamps = useRef(0);
+    historyRef = useRef([]);
+  const [canUndo, setUndo] = useState(false);
   const [available, enable] = useState(false),
     [ai, toggle] = useState(false),
     [failed, warn] = useState(false);
@@ -242,44 +203,87 @@ export default function Page() {
     let timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
   }, []);
-  function clear() {
-    pad.current.width = 660;
-    stamps.current = 0;
+  function snapshot() {
+    const c = pad.current;
+    return c
+      .getContext("2d", { willReadFrequently: true })
+      .getImageData(0, 0, c.width, c.height);
+  }
+  function remember() {
+    historyRef.current.push(snapshot());
+    if (historyRef.current.length > 20) historyRef.current.shift();
+    setUndo(true);
+  }
+  function restore() {
+    const frame = historyRef.current.pop();
+    if (!frame) return;
+    pad.current.getContext("2d").putImageData(frame, 0, 0);
+    setUndo(!!historyRef.current.length);
+    I(new Uint32Array(frame.data.buffer).some(Boolean));
+  }
+  function clear(keep = false) {
+    if (keep) remember();
+    else {
+      historyRef.current = [];
+      setUndo(false);
+    }
+    const c = pad.current;
+    c.getContext("2d", { willReadFrequently: true }).clearRect(
+      0,
+      0,
+      c.width,
+      c.height,
+    );
+    last.current = null;
     I(false);
   }
   function draw(e, start) {
-    let c = pad.current,
-      b = c.getBoundingClientRect(),
-      x = Math.round(((e.clientX - b.left) * 660) / b.width),
-      y = Math.round(((e.clientY - b.top) * 110) / b.height),
-      g = c.getContext("2d");
-    if (start) c.setPointerCapture(e.pointerId);
-    else if (!c.hasPointerCapture(e.pointerId)) return;
-    g.globalCompositeOperation =
-      tool == "erase" ? "destination-out" : "source-over";
-    g.strokeStyle = color;
-    g.lineWidth = tool == "erase" ? 22 : 3;
-    g.lineCap = "round";
-    g.beginPath();
-    g.moveTo(...(start ? [x, y] : last.current));
-    g.lineTo(x, y);
-    g.stroke();
-    last.current = [x, y];
-    I(true);
-  }
-  function stamp(id) {
-    let g = pad.current.getContext("2d");
-    g.globalCompositeOperation = "source-over";
-    sprites[id].split("\n").forEach((r, y) =>
-      [...r].forEach((c, x) => {
-        if (c != " ") {
-          g.fillStyle = "#263447";
-          g.fillRect(28 + (stamps.current % 6) * 104 + x * 6, 25 + y * 6, 6, 6);
-        }
-      }),
+    const c = pad.current,
+      b = c.getBoundingClientRect();
+    if (!e.isPrimary || e.button > 0) return;
+    const x = Math.max(
+      0,
+      Math.min(
+        c.width - 1,
+        Math.floor(((e.clientX - b.left) * c.width) / b.width),
+      ),
     );
-    stamps.current++;
-    I(true);
+    const y = Math.max(
+      0,
+      Math.min(
+        c.height - 1,
+        Math.floor(((e.clientY - b.top) * c.height) / b.height),
+      ),
+    );
+    if (start) {
+      remember();
+      c.setPointerCapture(e.pointerId);
+    } else if (!c.hasPointerCapture(e.pointerId) || !last.current) return;
+    const g = c.getContext("2d");
+    g.fillStyle = color;
+    if (tool === "Fill") {
+      if (!start) return;
+      const frame = snapshot();
+      g.fillRect(x, y, 1, 1);
+      const paint = new Uint32Array(g.getImageData(x, y, 1, 1).data.buffer)[0];
+      flood(
+        new Uint32Array(frame.data.buffer),
+        c.width,
+        y * c.width + x,
+        paint,
+      );
+      g.putImageData(frame, 0, 0);
+      I(true);
+      last.current = null;
+      return;
+    }
+    stroke(g, start ? [x, y] : last.current, [x, y], tool);
+    last.current = [x, y];
+    if (tool !== "Eraser") I(true);
+  }
+  function finish() {
+    last.current = null;
+    I(new Uint32Array(snapshot().data.buffer).some(Boolean));
   }
   return (
     <>
@@ -298,13 +302,13 @@ export default function Page() {
         />
       </Head>
       <Skyline />
-      <main>
+      <main className={mode === "Draw" ? "drawing" : ""}>
         <header>
-          <Icon id="chat" /> KogaChat <small>コガチャット</small>
+          <Icon id="Chat" /> KogaChat <small>コガチャット</small>
           <aside>
             {time}
-            <Icon id="signal" />
-            <Icon id="battery" />
+            <Icon id="Signal" />
+            <Icon id="Battery" />
           </aside>
         </header>
         <div className="room">
@@ -328,7 +332,7 @@ export default function Page() {
           </article>
           <article>
             <strong>Koga</strong>Ask me a question or send me a doodle.{" "}
-            <Icon id="cat" />
+            <Icon id="Spark" />
           </article>
           {messages.map(({ body, image, mine, id }, i) => (
             <article className={mine ? "mine" : "reply"} key={i}>
@@ -348,11 +352,6 @@ export default function Page() {
               <div className="message-text">
                 {body}
                 {image && <img alt="Your drawing" src={image} />}
-                {id === "draw" && (
-                  <div>
-                    <Icon id="cat" /> <Icon id="heart" />
-                  </div>
-                )}
                 {topics[id]?.[3] && <br />}
                 {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
                   <a
@@ -383,17 +382,17 @@ export default function Page() {
               <Icon
                 id={
                   {
-                    projects: "folder",
-                    resume: "paper",
-                    contact: "mail",
-                    school: "home",
-                    jp: "cat",
-                    why: "heart",
-                    job: "case",
-                    skills: "code",
-                    mini: "code",
-                    leet: "code",
-                  }[key] || "chat"
+                    projects: "Projects",
+                    resume: "Resume",
+                    contact: "Contact",
+                    school: "Home",
+                    jp: "Study",
+                    why: "Spark",
+                    job: "Work",
+                    skills: "Code",
+                    mini: "Code",
+                    leet: "Code",
+                  }[key] || "Chat"
                 }
               />
               {topics[key][0]}
@@ -408,7 +407,7 @@ export default function Page() {
                 aria-pressed={mode === k}
                 onClick={() => change(k)}
               >
-                {k === "Draw" && <Icon id="pen" />}
+                {k === "Draw" && <Icon id="Pencil" />}
                 {k}
               </button>
             ))}
@@ -459,8 +458,9 @@ export default function Page() {
               />
               <canvas
                 ref={pad}
-                width="660"
-                height="110"
+                width="320"
+                height="144"
+                onLostPointerCapture={finish}
                 hidden={mode !== "Draw"}
                 aria-label="Draw here"
                 onPointerDown={(e) => draw(e, true)}
@@ -479,8 +479,8 @@ export default function Page() {
               </button>
               <button
                 onClick={() => {
-                  edit("");
-                  clear();
+                  if (mode !== "Draw") edit("");
+                  if (mode !== "Draw" || ink) clear(mode === "Draw");
                 }}
               >
                 Clear
@@ -489,26 +489,34 @@ export default function Page() {
           </div>
           {mode === "Draw" ? (
             <div className="brushes">
-              {["pen", "erase", "cat", "heart"].map((id, i) => (
+              {["Pencil", "Brush", "Fill", "Eraser"].map((id) => (
                 <button
                   key={id}
                   title={id}
                   aria-label={id}
                   aria-pressed={tool === id}
-                  onClick={() => (i < 2 ? P(id) : stamp(id))}
+                  onClick={() => P(id)}
                 >
                   <Icon id={id} />
                 </button>
               ))}
+              <button
+                title="Undo"
+                aria-label="Undo"
+                disabled={!canUndo}
+                onClick={restore}
+              >
+                <Icon id="Undo" />
+              </button>
               {["#263447", "#e04c62", "#2665cc", "#078570", "#ed882e"].map(
                 (c) => (
                   <button
                     key={c}
                     aria-label={"Ink " + c}
-                    aria-pressed={color === c && tool === "pen"}
+                    aria-pressed={color === c}
                     onClick={() => {
                       tint(c);
-                      P("pen");
+                      if (tool === "Eraser") P("Pencil");
                     }}
                   >
                     <i style={{ background: c }} />
