@@ -99,8 +99,8 @@ function Icon({ id }) {
     <svg
       aria-hidden="true"
       className="glyph"
-      width="24"
-      height="24"
+      width="32"
+      height="32"
       viewBox="0 0 16 16"
       shapeRendering="crispEdges"
     >
@@ -112,6 +112,19 @@ function Icon({ id }) {
 }
 import Skyline from "../Skyline";
 import { topics, match } from "../replies.mjs";
+const shortLabels = {
+  projects: "Work",
+  resume: "Resume",
+  contact: "Contact",
+  mini: "MiniLang",
+  jp: "Verbs",
+  leet: "AnyLeet",
+  why: "Why CS?",
+  school: "School",
+  job: "Harumi",
+  skills: "Stack",
+  about: "About",
+};
 const initial = ["projects", "resume", "contact"];
 export default function Page() {
   const [messages, set] = useState([]),
@@ -138,6 +151,29 @@ export default function Page() {
       .then((v) => enable(v.enabled === true))
       .catch(() => {});
   }, []);
+  // Allocate one canvas sample per design pixel. Preserve an active sketch on resize.
+  useEffect(() => {
+    if (mode !== "Draw" || ink || canUndo) return;
+    const canvas = pad.current,
+      consoleBox = canvas.closest(".console");
+    const fit = () => {
+      const unit = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--px"),
+      );
+      const room = canvas.parentElement;
+      const width = matchMedia("(max-width:760px)").matches
+        ? consoleBox.querySelector(".compose").clientWidth - 4
+        : room.clientWidth;
+      canvas.width = Math.min(320, Math.floor(width / unit));
+      canvas.height = 144;
+      canvas.style.width = canvas.width * unit + "px";
+      canvas.style.height = canvas.height * unit + "px";
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(consoleBox);
+    return () => observer.disconnect();
+  }, [mode, ink, canUndo]);
   const prev = messages.findLast((m) => !m.mine)?.id,
     choices = topics[prev]?.[2] || initial;
   useEffect(() => {
@@ -151,7 +187,10 @@ export default function Page() {
       image = !key && ink ? pad.current.toDataURL() : null;
     if (!body && !image) return;
     const id = key || (body ? match(body, prev) : "draw");
-    set((m) => [...m, { body, image, mine: true }]);
+    set((m) => [
+      ...m,
+      { body, image, imageWidth: pad.current.width, mine: true },
+    ]);
     busy(true);
     if (!key) {
       edit("");
@@ -312,7 +351,8 @@ export default function Page() {
           </aside>
         </header>
         <div className="room">
-          <b>Room A</b> Portfolio chat <button onClick={reset}>Restart</button>
+          <b>Room A</b> <span className="room-label">Portfolio chat</span>{" "}
+          <button onClick={reset}>Restart</button>
         </div>
         <section ref={log} role="log" aria-label="Conversation" tabIndex={0}>
           <div className="event">
@@ -334,7 +374,7 @@ export default function Page() {
             <strong>Koga</strong>Ask me a question or send me a doodle.{" "}
             <Icon id="Spark" />
           </article>
-          {messages.map(({ body, image, mine, id }, i) => (
+          {messages.map(({ body, image, imageWidth, mine, id }, i) => (
             <article className={mine ? "mine" : "reply"} key={i}>
               <strong>{mine ? "You" : "Koga"}</strong>
               {!mine && (
@@ -351,7 +391,13 @@ export default function Page() {
               )}
               <div className="message-text">
                 {body}
-                {image && <img alt="Your drawing" src={image} />}
+                {image && (
+                  <img
+                    style={{ width: "calc(" + imageWidth + " * var(--px))" }}
+                    alt="Your drawing"
+                    src={image}
+                  />
+                )}
                 {topics[id]?.[3] && <br />}
                 {Object.entries(topics[id]?.[3] || {}).map(([label, url]) => (
                   <a
@@ -378,7 +424,12 @@ export default function Page() {
         </section>
         <nav aria-label="Suggested messages">
           {choices.map((key, i) => (
-            <button key={key} disabled={typing} onClick={() => send(key)}>
+            <button
+              key={key}
+              aria-label={topics[key][0]}
+              disabled={typing}
+              onClick={() => send(key)}
+            >
               <Icon
                 id={
                   {
@@ -395,7 +446,8 @@ export default function Page() {
                   }[key] || "Chat"
                 }
               />
-              {topics[key][0]}
+              <span className="full">{topics[key][0]}</span>
+              <span className="compact">{shortLabels[key]}</span>
             </button>
           ))}
         </nav>
@@ -404,11 +456,18 @@ export default function Page() {
             {["ABC", "123", "Draw"].map((k) => (
               <button
                 key={k}
+                aria-label={k}
                 aria-pressed={mode === k}
                 onClick={() => change(k)}
               >
-                {k === "Draw" && <Icon id="Pencil" />}
-                {k}
+                {k === "Draw" ? (
+                  <>
+                    <Icon id="Pencil" />
+                    <span className="draw-label">Draw</span>
+                  </>
+                ) : (
+                  k
+                )}
               </button>
             ))}
             {available ? (
