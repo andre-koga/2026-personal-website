@@ -29,11 +29,22 @@ function sprite(x, y, str) {
   );
 }
 start("Pencil");
-sprite(
-  1,
-  1,
-  "..........kk../.........kppk./........kppppk/.......kwkppk./......kywwkk../.....kyyywk.../....kyyyyk..../...kyyyyk...../..kyyyyk....../.kkyyyk......./.kwkkk......../kwwwk........./kkwk........../kkk...........",
-);
+// Mirror across x + y = 15. Each diagonal slice has one material.
+for (let y = 1; y < 15; y++) {
+  for (let x = 1; x < 15; x++) {
+    const along = x - y;
+    const across = Math.abs(x + y - 15);
+    if (across > 3 || along > 10) continue;
+    let ink = "k";
+    if (across < 3 && x > 1 && y < 14 && along < 10) {
+      if (along >= 7) ink = "p";
+      else if (along >= 5) ink = "s";
+      else if (along >= -6) ink = "y";
+      else if (along >= -10) ink = "w";
+    }
+    grid[y][x] = ink;
+  }
+}
 start("Brush");
 sprite(
   1,
