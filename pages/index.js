@@ -115,9 +115,9 @@ import Skyline from "../Skyline";
 import { locale } from "../locales.mjs";
 import { match } from "../replies.mjs";
 const apps = [
-  { host: "th", icon: "Poems", en: "Pensamentos · Poetry", pt: "Pensamentos · Poesia", ja: "Pensamentos · 詩集" },
-  { host: "nu", icon: "Calculator", en: "Numerus · Calculator", pt: "Numerus · Calculadora", ja: "Numerus · 電卓" },
-  { host: "jp", icon: "Torii", en: "Japanese verb practice", pt: "Prática de verbos japoneses", ja: "日本語動詞活用練習" },
+  { host: "th", en: "Pensamentos · Poetry", pt: "Pensamentos · Poesia", ja: "Pensamentos · 詩集" },
+  { host: "nu", en: "Numerus · Calculator", pt: "Numerus · Calculadora", ja: "Numerus · 電卓" },
+  { host: "jp", en: "Japanese verb practice", pt: "Prática de verbos japoneses", ja: "日本語動詞活用練習" },
 ];
 const shortLabels = {
   apps: "Apps",
@@ -404,13 +404,14 @@ export default function Page() {
           type="font/woff"
           crossOrigin="anonymous"
         />
-        <title>Koga | KogaChat</title>
+        <title>KogaChat | Andre Koga</title>
+        <link rel="icon" href="/favicon.ico?v=2" />
         <meta name="description" content={t.description} />
       </Head>
       <Skyline night={night} />
       <main className={mode === "Draw" ? "drawing" : ""}>
         <header>
-          <Icon id="Chat" /> KogaChat <small>コガチャット</small>
+          <img src="/koga-icon.png" alt="" width="32" height="32" /> KogaChat <small>コガチャット</small>
           <div className="app-dock" role="navigation" aria-label={{ en: "Apps", pt: "Aplicativos", ja: "アプリ" }[lang]}>
             {apps.map((app) => (
               <a
@@ -421,7 +422,7 @@ export default function Page() {
                 title={app[lang]}
                 aria-label={app[lang]}
               >
-                <Icon id={app.icon} />
+                <img src={`/${app.host}.png`} alt="" width="32" height="32" />
               </a>
             ))}
           </div>

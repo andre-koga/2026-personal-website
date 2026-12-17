@@ -908,18 +908,18 @@ article a.download:hover {
   place-items: center;
   flex: 0 0 40px;
   height: 40px;
-  background: #eeeaff;
-  border: 2px solid #23223f;
-  box-shadow: inset 2px 2px white, inset -2px -2px #aba5d3;
+  text-decoration: none;
+}
+header img {
+  image-rendering: pixelated;
 }
 .app-dock a:hover,
 .app-dock a:focus-visible {
-  background: #9be7d6;
-  outline: 2px solid #24655f;
-  outline-offset: -4px;
+  outline: 2px solid #9be7d6;
+  outline-offset: -2px;
 }
-.app-dock a:active {
-  box-shadow: inset 2px 2px #53b9b1;
+.app-dock a:active img {
+  transform: translateY(2px);
 }
 header aside {
   margin-left: 6px;
