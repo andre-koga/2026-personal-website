@@ -115,6 +115,7 @@ import Skyline from "../Skyline";
 import { locale } from "../locales.mjs";
 import { match } from "../replies.mjs";
 const apps = [
+  { host: "al", en: "AnyLeet · Coding practice", pt: "AnyLeet · Prática de programação", ja: "AnyLeet · コーディング練習" },
   { host: "th", en: "Pensamentos · Poetry", pt: "Pensamentos · Poesia", ja: "Pensamentos · 詩集" },
   { host: "nu", en: "Numerus · Calculator", pt: "Numerus · Calculadora", ja: "Numerus · 電卓" },
   { host: "jp", en: "Japanese verb practice", pt: "Prática de verbos japoneses", ja: "日本語動詞活用練習" },
