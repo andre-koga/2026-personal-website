@@ -933,3 +933,26 @@ header aside {
 @media (max-width: 359px) {
   header > .glyph { display: none; }
 }
+
+@media (max-width: 760px), (any-pointer: coarse) {
+  header {
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  header aside {
+    margin-left: auto;
+  }
+  .app-dock {
+    order: 1;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding-inline: 2px;
+    overflow: visible;
+  }
+  .app-dock a {
+    flex-basis: 44px;
+    height: 44px;
+  }
+}
