@@ -114,6 +114,11 @@ function Icon({ id }) {
 import Skyline from "../Skyline";
 import { locale } from "../locales.mjs";
 import { match } from "../replies.mjs";
+const apps = [
+  { host: "th", icon: "Poems", en: "Pensamentos · Poetry", pt: "Pensamentos · Poesia", ja: "Pensamentos · 詩集" },
+  { host: "nu", icon: "Calculator", en: "Numerus · Calculator", pt: "Numerus · Calculadora", ja: "Numerus · 電卓" },
+  { host: "jp", icon: "Torii", en: "Japanese verb practice", pt: "Prática de verbos japoneses", ja: "日本語動詞活用練習" },
+];
 const shortLabels = {
   apps: "Apps",
   models: "AI & ML",
@@ -406,6 +411,20 @@ export default function Page() {
       <main className={mode === "Draw" ? "drawing" : ""}>
         <header>
           <Icon id="Chat" /> KogaChat <small>コガチャット</small>
+          <div className="app-dock" role="navigation" aria-label={{ en: "Apps", pt: "Aplicativos", ja: "アプリ" }[lang]}>
+            {apps.map((app) => (
+              <a
+                key={app.host}
+                href={`https://${app.host}.andrekoga.com/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={app[lang]}
+                aria-label={app[lang]}
+              >
+                <Icon id={app.icon} />
+              </a>
+            ))}
+          </div>
           <aside>
             {time}
             <Icon id="Signal" />

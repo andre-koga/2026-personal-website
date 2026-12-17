@@ -894,3 +894,42 @@ article a.download:hover {
     display: none;
   }
 }
+
+.app-dock {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.app-dock a {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  background: #eeeaff;
+  border: 2px solid #23223f;
+  box-shadow: inset 2px 2px white, inset -2px -2px #aba5d3;
+}
+.app-dock a:hover,
+.app-dock a:focus-visible {
+  background: #9be7d6;
+  outline: 2px solid #24655f;
+  outline-offset: -4px;
+}
+.app-dock a:active {
+  box-shadow: inset 2px 2px #53b9b1;
+}
+header aside {
+  margin-left: 6px;
+}
+@media (max-width: 540px) {
+  header aside .glyph { display: none; }
+}
+@media (max-width: 409px) {
+  header aside { display: none; }
+}
+@media (max-width: 359px) {
+  header > .glyph { display: none; }
+}

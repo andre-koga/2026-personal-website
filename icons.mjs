@@ -143,3 +143,22 @@ export function paths(name) {
   );
   return Object.entries(result).map(([key, d]) => ({ fill: palette[key], d }));
 }
+
+start("Poems");
+block(1, 1, 9, 11, "p");
+block(2, 0, 9, 11, "w");
+rect(3, 1, 1, 9, "p");
+rect(5, 3, 4, 1);
+rect(5, 5, 4, 1);
+rect(5, 7, 2, 1);
+start("Calculator");
+block(1, 0, 10, 12, "b");
+block(2, 1, 8, 4, "m");
+for (const x of [3, 5, 7]) {
+  rect(x, 6, 1, 1);
+  rect(x, 8, 1, 1);
+}
+rect(3, 10, 3, 1);
+rect(7, 9, 2, 2, "y");
+start("Torii");
+sprite(0, 0, "k..........k/kkkkkkkkkkkk/kppppppppppk/.kkkkkkkkkk./..kpk..kpk../.kkkkkkkkkk./.kppppppppk./.kkkkkkkkkk./..kpk..kpk../..kpk..kpk../..kpk..kpk../.kkkk..kkkk.");
